@@ -1,6 +1,6 @@
 {
   "as_of": "2026-11-27",
-  "generated_at": "2026-11-29T17:21:09+00:00",
+  "generated_at": "2026-11-29T17:59:32+00:00",
   "synthetic": false,
   "price_source": "yahoo",
   "previous_report": null,
@@ -45,7 +45,7 @@
         {
           "indicator": "sw_vs_semis_3m",
           "label": "Software minus semis, 3m",
-          "value": -1.873134113680642,
+          "value": -1.8731341136805746,
           "unit": "pct",
           "score": 0,
           "prior_score": 2,
@@ -57,7 +57,7 @@
         {
           "indicator": "hyper_vs_spy_3m",
           "label": "Hyperscalers vs SPY, 3m",
-          "value": -4.505325622699441,
+          "value": -4.505325622699509,
           "unit": "pct",
           "score": 0,
           "prior_score": -1,
@@ -384,8 +384,8 @@
       "title": "Semiconductor and software baskets both fell sharply",
       "severity": "warning",
       "triggered_by": {
-        "semis_ret_1m": -20.967609285749,
-        "software_ret_1m": -18.56766756846161
+        "semis_ret_1m": -20.967609285749024,
+        "software_ret_1m": -18.567667568461623
       },
       "why": "A joint decline points to AI-wide de-rating rather than rotation between layers.",
       "confirmations": [
@@ -1015,6 +1015,51 @@
       "error": null,
       "display": "+0.0%"
     },
+    "dollar_broad": {
+      "id": "dollar_broad",
+      "label": "Broad dollar index",
+      "unit": "index",
+      "value": 123.5978,
+      "obs_date": "2026-11-20",
+      "age_days": 7,
+      "stale": false,
+      "inputs": [
+        "fred:DTWEXBGS"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "123.60"
+    },
+    "dollar_etf": {
+      "id": "dollar_etf",
+      "label": "Dollar ETF (UUP)",
+      "unit": "usd",
+      "value": 29.72,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:UUP"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$29.72"
+    },
+    "gold": {
+      "id": "gold",
+      "label": "Gold (GLD)",
+      "unit": "usd",
+      "value": 334.4,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:GLD"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$334.40"
+    },
     "dollar_broad_chg20d": {
       "id": "dollar_broad_chg20d",
       "label": "Broad dollar 20d change",
@@ -1349,6 +1394,21 @@
       "error": null,
       "display": "$82.24"
     },
+    "natgas": {
+      "id": "natgas",
+      "label": "Henry Hub gas",
+      "unit": "usd",
+      "value": 3.3,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DHHNGSP"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$3.30"
+    },
     "natgas_chg20d": {
       "id": "natgas_chg20d",
       "label": "Henry Hub 20d change",
@@ -1438,6 +1498,21 @@
       "transform": "yoy",
       "error": null,
       "display": "+10.4%"
+    },
+    "spy": {
+      "id": "spy",
+      "label": "S&P 500 (SPY)",
+      "unit": "usd",
+      "value": 728.32,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:SPY"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$728.32"
     },
     "spy_ret_1w": {
       "id": "spy_ret_1w",
@@ -1596,7 +1671,7 @@
       "id": "infra_vs_spy_3m",
       "label": "Physical infra vs SPY, 3m",
       "unit": "pct",
-      "value": -17.3493,
+      "value": -17.3494,
       "obs_date": "2026-11-27",
       "age_days": 0,
       "stale": false,
@@ -1874,5 +1949,1355 @@
     "unavailable": [],
     "stale": [],
     "ingest_errors": []
+  },
+  "changes": {
+    "as_of": "2026-11-27",
+    "week_ago": "2026-11-20",
+    "year_ago": "2025-11-27",
+    "groups": [
+      "Credit & volatility",
+      "Rates & Fed",
+      "Dollar, gold & energy",
+      "Inflation",
+      "Growth, productivity & fiscal",
+      "Equities"
+    ],
+    "indicators": [
+      {
+        "group": "Credit & volatility",
+        "id": "hy_oas",
+        "label": "HY OAS",
+        "mode": "bp_native",
+        "now": 377.0,
+        "now_display": "377 bp",
+        "obs_date": "2026-11-26",
+        "low_freq": false,
+        "1w": {
+          "value": 376.0,
+          "display": "376 bp",
+          "obs_date": "2026-11-20",
+          "delta": 1.0,
+          "delta_display": "+1 bp",
+          "z": 0.06,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 300.0,
+          "display": "300 bp",
+          "obs_date": "2025-11-27",
+          "delta": 77.0,
+          "delta_display": "+77 bp",
+          "z": 1.63,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Credit & volatility",
+        "id": "ig_oas",
+        "label": "IG OAS",
+        "mode": "bp_native",
+        "now": 99.0,
+        "now_display": "99 bp",
+        "obs_date": "2026-11-26",
+        "low_freq": false,
+        "1w": {
+          "value": 98.0,
+          "display": "98 bp",
+          "obs_date": "2026-11-20",
+          "delta": 1.0,
+          "delta_display": "+1 bp",
+          "z": 0.26,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 82.0,
+          "display": "82 bp",
+          "obs_date": "2025-11-27",
+          "delta": 17.0,
+          "delta_display": "+17 bp",
+          "z": 1.35,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Credit & volatility",
+        "id": "bbb_oas",
+        "label": "BBB OAS",
+        "mode": "bp_native",
+        "now": 124.0,
+        "now_display": "124 bp",
+        "obs_date": "2026-11-26",
+        "low_freq": false,
+        "1w": {
+          "value": 122.0,
+          "display": "122 bp",
+          "obs_date": "2026-11-20",
+          "delta": 2.0,
+          "delta_display": "+2 bp",
+          "z": 0.46,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 105.0,
+          "display": "105 bp",
+          "obs_date": "2025-11-27",
+          "delta": 19.0,
+          "delta_display": "+19 bp",
+          "z": 1.25,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Credit & volatility",
+        "id": "vix",
+        "label": "VIX",
+        "mode": "abs",
+        "now": 26.8,
+        "now_display": "26.80",
+        "obs_date": "2026-11-26",
+        "low_freq": false,
+        "1w": {
+          "value": 35.89,
+          "display": "35.89",
+          "obs_date": "2026-11-20",
+          "delta": -9.09,
+          "delta_display": "-9.09",
+          "z": -2.44,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 17.21,
+          "display": "17.21",
+          "obs_date": "2025-11-27",
+          "delta": 9.59,
+          "delta_display": "+9.59",
+          "z": 0.95,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Credit & volatility",
+        "id": "nfci",
+        "label": "Chicago Fed NFCI",
+        "mode": "abs",
+        "now": -0.444,
+        "now_display": "-0.44",
+        "obs_date": "2026-11-20",
+        "low_freq": false,
+        "1w": {
+          "value": -0.444,
+          "display": "-0.44",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": -0.503,
+          "display": "-0.50",
+          "obs_date": "2025-11-21",
+          "delta": 0.059,
+          "delta_display": "+0.06",
+          "z": 0.26,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "ust_3m",
+        "label": "3M yield",
+        "mode": "bp",
+        "now": 4.34,
+        "now_display": "4.34%",
+        "obs_date": "2026-11-25",
+        "low_freq": false,
+        "1w": {
+          "value": 4.32,
+          "display": "4.32%",
+          "obs_date": "2026-11-20",
+          "delta": 2.0,
+          "delta_display": "+2 bp",
+          "z": 0.4,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 3.92,
+          "display": "3.92%",
+          "obs_date": "2025-11-26",
+          "delta": 42.0,
+          "delta_display": "+42 bp",
+          "z": 0.28,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "ust_2y",
+        "label": "2Y yield",
+        "mode": "bp",
+        "now": 4.61,
+        "now_display": "4.61%",
+        "obs_date": "2026-11-25",
+        "low_freq": false,
+        "1w": {
+          "value": 4.63,
+          "display": "4.63%",
+          "obs_date": "2026-11-20",
+          "delta": -2.0,
+          "delta_display": "-2 bp",
+          "z": -0.17,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 3.45,
+          "display": "3.45%",
+          "obs_date": "2025-11-26",
+          "delta": 116.0,
+          "delta_display": "+116 bp",
+          "z": 0.92,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "ust_10y",
+        "label": "10Y yield",
+        "mode": "bp",
+        "now": 4.85,
+        "now_display": "4.85%",
+        "obs_date": "2026-11-25",
+        "low_freq": false,
+        "1w": {
+          "value": 4.92,
+          "display": "4.92%",
+          "obs_date": "2026-11-20",
+          "delta": -7.0,
+          "delta_display": "-7 bp",
+          "z": -0.61,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 4.0,
+          "display": "4.00%",
+          "obs_date": "2025-11-26",
+          "delta": 85.0,
+          "delta_display": "+85 bp",
+          "z": 0.98,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "ust_30y",
+        "label": "30Y yield",
+        "mode": "bp",
+        "now": 5.24,
+        "now_display": "5.24%",
+        "obs_date": "2026-11-25",
+        "low_freq": false,
+        "1w": {
+          "value": 5.31,
+          "display": "5.31%",
+          "obs_date": "2026-11-20",
+          "delta": -7.0,
+          "delta_display": "-7 bp",
+          "z": -0.65,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 4.64,
+          "display": "4.64%",
+          "obs_date": "2025-11-26",
+          "delta": 60.0,
+          "delta_display": "+60 bp",
+          "z": 0.85,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "real_10y",
+        "label": "10Y real yield",
+        "mode": "bp",
+        "now": 2.73,
+        "now_display": "2.73%",
+        "obs_date": "2026-11-25",
+        "low_freq": false,
+        "1w": {
+          "value": 2.77,
+          "display": "2.77%",
+          "obs_date": "2026-11-20",
+          "delta": -4.0,
+          "delta_display": "-4 bp",
+          "z": -0.42,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 1.77,
+          "display": "1.77%",
+          "obs_date": "2025-11-26",
+          "delta": 96.0,
+          "delta_display": "+96 bp",
+          "z": 1.22,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "curve_10y2y",
+        "label": "10Y-2Y slope",
+        "mode": "bp",
+        "now": 0.25,
+        "now_display": "0.25%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 0.29,
+          "display": "0.29%",
+          "obs_date": "2026-11-20",
+          "delta": -4.0,
+          "delta_display": "-4 bp",
+          "z": -0.62,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 0.55,
+          "display": "0.55%",
+          "obs_date": "2025-11-26",
+          "delta": -30.0,
+          "delta_display": "-30 bp",
+          "z": -0.47,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "curve_10y3m",
+        "label": "10Y-3M slope",
+        "mode": "bp",
+        "now": 0.59,
+        "now_display": "0.59%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 0.6,
+          "display": "0.60%",
+          "obs_date": "2026-11-20",
+          "delta": -1.0,
+          "delta_display": "-1 bp",
+          "z": -0.09,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 0.08,
+          "display": "0.08%",
+          "obs_date": "2025-11-26",
+          "delta": 51.0,
+          "delta_display": "+51 bp",
+          "z": 0.49,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "term_prem_10y",
+        "label": "10Y term premium (KW)",
+        "mode": "bp",
+        "now": 0.8888,
+        "now_display": "0.89%",
+        "obs_date": "2026-11-20",
+        "low_freq": false,
+        "1w": {
+          "value": 0.8888,
+          "display": "0.89%",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 0.4406,
+          "display": "0.44%",
+          "obs_date": "2025-11-26",
+          "delta": 44.82,
+          "delta_display": "+45 bp",
+          "z": 1.34,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Rates & Fed",
+        "id": "fed_funds",
+        "label": "Effective fed funds",
+        "mode": "bp",
+        "now": 3.88,
+        "now_display": "3.88%",
+        "obs_date": "2026-11-26",
+        "low_freq": false,
+        "1w": {
+          "value": 3.88,
+          "display": "3.88%",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "+0 bp",
+          "z": 0.0,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 3.88,
+          "display": "3.88%",
+          "obs_date": "2025-11-27",
+          "delta": 0.0,
+          "delta_display": "+0 bp",
+          "z": 0.0,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "dollar_broad",
+        "label": "Broad dollar index",
+        "mode": "abs",
+        "now": 123.5978,
+        "now_display": "123.60",
+        "obs_date": "2026-11-20",
+        "low_freq": false,
+        "1w": {
+          "value": 123.5978,
+          "display": "123.60",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 121.2437,
+          "display": "121.24",
+          "obs_date": "2025-11-26",
+          "delta": 2.3541,
+          "delta_display": "+2.35",
+          "z": 0.46,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "dollar_etf",
+        "label": "Dollar ETF (UUP)",
+        "mode": "pct",
+        "now": 29.719999313354492,
+        "now_display": "$29.72",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 29.6200008392334,
+          "display": "$29.62",
+          "obs_date": "2026-11-20",
+          "delta": 0.3376,
+          "delta_display": "+0.3%",
+          "z": 0.39,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 27.297714233398438,
+          "display": "$27.30",
+          "obs_date": "2025-11-26",
+          "delta": 8.8736,
+          "delta_display": "+8.9%",
+          "z": 1.43,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "gold",
+        "label": "Gold (GLD)",
+        "mode": "pct",
+        "now": 334.3999938964844,
+        "now_display": "$334.40",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 322.8699951171875,
+          "display": "$322.87",
+          "obs_date": "2026-11-20",
+          "delta": 3.5711,
+          "delta_display": "+3.6%",
+          "z": 1.2,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 383.1199951171875,
+          "display": "$383.12",
+          "obs_date": "2025-11-26",
+          "delta": -12.7166,
+          "delta_display": "-12.7%",
+          "z": -0.7,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "brent",
+        "label": "Brent",
+        "mode": "pct",
+        "now": 91.8,
+        "now_display": "$91.80",
+        "obs_date": "2026-11-24",
+        "low_freq": false,
+        "1w": {
+          "value": 92.76,
+          "display": "$92.76",
+          "obs_date": "2026-11-20",
+          "delta": -1.0349,
+          "delta_display": "-1.0%",
+          "z": -0.16,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 64.18,
+          "display": "$64.18",
+          "obs_date": "2025-11-27",
+          "delta": 43.0352,
+          "delta_display": "+43.0%",
+          "z": 0.93,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "wti",
+        "label": "WTI",
+        "mode": "pct",
+        "now": 82.24,
+        "now_display": "$82.24",
+        "obs_date": "2026-11-24",
+        "low_freq": false,
+        "1w": {
+          "value": 87.59,
+          "display": "$87.59",
+          "obs_date": "2026-11-20",
+          "delta": -6.108,
+          "delta_display": "-6.1%",
+          "z": -1.04,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 58.81,
+          "display": "$58.81",
+          "obs_date": "2025-11-26",
+          "delta": 39.8402,
+          "delta_display": "+39.8%",
+          "z": 0.87,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Dollar, gold & energy",
+        "id": "natgas",
+        "label": "Henry Hub gas",
+        "mode": "pct",
+        "now": 3.3,
+        "now_display": "$3.30",
+        "obs_date": "2026-11-24",
+        "low_freq": false,
+        "1w": {
+          "value": 3.29,
+          "display": "$3.29",
+          "obs_date": "2026-11-20",
+          "delta": 0.304,
+          "delta_display": "+0.3%",
+          "z": 0.01,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 4.59,
+          "display": "$4.59",
+          "obs_date": "2025-11-26",
+          "delta": -28.1046,
+          "delta_display": "-28.1%",
+          "z": -0.43,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "breakeven_10y",
+        "label": "10Y breakeven",
+        "mode": "bp",
+        "now": 2.15,
+        "now_display": "2.15%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 2.15,
+          "display": "2.15%",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "+0 bp",
+          "z": 0.0,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 2.23,
+          "display": "2.23%",
+          "obs_date": "2025-11-26",
+          "delta": -8.0,
+          "delta_display": "-8 bp",
+          "z": -0.2,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "fwd_5y5y",
+        "label": "5y5y forward inflation",
+        "mode": "bp",
+        "now": 2.14,
+        "now_display": "2.14%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 2.12,
+          "display": "2.12%",
+          "obs_date": "2026-11-20",
+          "delta": 2.0,
+          "delta_display": "+2 bp",
+          "z": 0.43,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 2.17,
+          "display": "2.17%",
+          "obs_date": "2025-11-26",
+          "delta": -3.0,
+          "delta_display": "-3 bp",
+          "z": -0.1,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "cpi_yoy",
+        "label": "CPI y/y",
+        "mode": "pp",
+        "now": 4.080556369412025,
+        "now_display": "+4.1%",
+        "obs_date": "2026-10-01",
+        "low_freq": true,
+        "1w": {
+          "value": 4.080556369412025,
+          "display": "+4.1%",
+          "obs_date": "2026-10-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.988299628363511,
+          "display": "+3.0%",
+          "obs_date": "2025-11-01",
+          "delta": 1.0923,
+          "delta_display": "+1.09 pp",
+          "z": 0.49,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "core_cpi_yoy",
+        "label": "Core CPI y/y",
+        "mode": "pp",
+        "now": 2.8696983820494015,
+        "now_display": "+2.9%",
+        "obs_date": "2026-10-01",
+        "low_freq": true,
+        "1w": {
+          "value": 2.8696983820494015,
+          "display": "+2.9%",
+          "obs_date": "2026-10-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.8943434111105226,
+          "display": "+2.9%",
+          "obs_date": "2025-11-01",
+          "delta": -0.0246,
+          "delta_display": "-0.02 pp",
+          "z": -0.02,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "core_pce_yoy",
+        "label": "Core PCE y/y",
+        "mode": "pp",
+        "now": 3.26111744583808,
+        "now_display": "+3.3%",
+        "obs_date": "2026-10-01",
+        "low_freq": true,
+        "1w": {
+          "value": 3.26111744583808,
+          "display": "+3.3%",
+          "obs_date": "2026-10-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.7212091395204308,
+          "display": "+2.7%",
+          "obs_date": "2025-11-01",
+          "delta": 0.5399,
+          "delta_display": "+0.54 pp",
+          "z": 0.47,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Inflation",
+        "id": "wages_yoy",
+        "label": "Avg hourly earnings y/y",
+        "mode": "pp",
+        "now": 3.1207598371777445,
+        "now_display": "+3.1%",
+        "obs_date": "2026-10-01",
+        "low_freq": true,
+        "1w": {
+          "value": 3.1207598371777445,
+          "display": "+3.1%",
+          "obs_date": "2026-10-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 3.93258426966292,
+          "display": "+3.9%",
+          "obs_date": "2025-11-01",
+          "delta": -0.8118,
+          "delta_display": "-0.81 pp",
+          "z": -0.65,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "real_gdp_yoy",
+        "label": "Real GDP y/y",
+        "mode": "pp",
+        "now": 2.2901993889926198,
+        "now_display": "+2.3%",
+        "obs_date": "2026-07-01",
+        "low_freq": true,
+        "1w": {
+          "value": 2.2901993889926198,
+          "display": "+2.3%",
+          "obs_date": "2026-07-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.0460406520513175,
+          "display": "+2.0%",
+          "obs_date": "2025-10-01",
+          "delta": 0.2442,
+          "delta_display": "+0.24 pp",
+          "z": 0.06,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "productivity_yoy",
+        "label": "Labor productivity y/y",
+        "mode": "pp",
+        "now": 2.057523605437628,
+        "now_display": "+2.1%",
+        "obs_date": "2026-07-01",
+        "low_freq": true,
+        "1w": {
+          "value": 2.057523605437628,
+          "display": "+2.1%",
+          "obs_date": "2026-07-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.432081246046258,
+          "display": "+2.4%",
+          "obs_date": "2025-10-01",
+          "delta": -0.3746,
+          "delta_display": "-0.37 pp",
+          "z": -0.16,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "ulc_yoy",
+        "label": "Unit labor costs y/y",
+        "mode": "pp",
+        "now": 2.386126063838545,
+        "now_display": "+2.4%",
+        "obs_date": "2026-07-01",
+        "low_freq": true,
+        "1w": {
+          "value": 2.386126063838545,
+          "display": "+2.4%",
+          "obs_date": "2026-07-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 2.178178311329848,
+          "display": "+2.2%",
+          "obs_date": "2025-10-01",
+          "delta": 0.2079,
+          "delta_display": "+0.21 pp",
+          "z": 0.12,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "ip_invest_yoy",
+        "label": "IP-products investment y/y (nominal)",
+        "mode": "pp",
+        "now": 10.406228382004223,
+        "now_display": "+10.4%",
+        "obs_date": "2026-07-01",
+        "low_freq": true,
+        "1w": {
+          "value": 10.406228382004223,
+          "display": "+10.4%",
+          "obs_date": "2026-07-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 8.982895899656928,
+          "display": "+9.0%",
+          "obs_date": "2025-10-01",
+          "delta": 1.4233,
+          "delta_display": "+1.42 pp",
+          "z": 0.45,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "debt_gdp",
+        "label": "Federal debt % GDP",
+        "mode": "pp",
+        "now": 121.18773,
+        "now_display": "121.19%",
+        "obs_date": "2026-04-01",
+        "low_freq": true,
+        "1w": {
+          "value": 121.18773,
+          "display": "121.19%",
+          "obs_date": "2026-04-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 122.41233,
+          "display": "122.41%",
+          "obs_date": "2025-10-01",
+          "delta": -1.2246,
+          "delta_display": "-1.22 pp",
+          "z": -0.23,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "interest_to_receipts",
+        "label": "Federal interest / receipts",
+        "mode": "pp",
+        "now": 21.79480366541523,
+        "now_display": "21.79%",
+        "obs_date": "2026-07-01",
+        "low_freq": true,
+        "1w": {
+          "value": 21.79480366541523,
+          "display": "21.79%",
+          "obs_date": "2026-07-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": 21.376966983438827,
+          "display": "21.38%",
+          "obs_date": "2025-10-01",
+          "delta": 0.4178,
+          "delta_display": "+0.42 pp",
+          "z": 0.28,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Growth, productivity & fiscal",
+        "id": "deficit_12m",
+        "label": "Federal surplus (+) / deficit (-), trailing 12m",
+        "mode": "abs",
+        "now": -2112.24166465025,
+        "now_display": "-$2,112bn",
+        "obs_date": "2026-10-01",
+        "low_freq": true,
+        "1w": {
+          "value": -2112.24166465025,
+          "display": "-$2,112bn",
+          "obs_date": "2026-10-01",
+          "delta": 0.0,
+          "delta_display": "no new data",
+          "z": 0.0,
+          "no_new_data": true
+        },
+        "1y": {
+          "value": -1609.12527952547,
+          "display": "-$1,609bn",
+          "obs_date": "2025-11-01",
+          "delta": -503.1164,
+          "delta_display": "-503.12",
+          "z": -0.56,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Equities",
+        "id": "spy",
+        "label": "S&P 500 (SPY)",
+        "mode": "pct",
+        "now": 728.3200073242188,
+        "now_display": "$728.32",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 689.8099975585938,
+          "display": "$689.81",
+          "obs_date": "2026-11-20",
+          "delta": 5.5827,
+          "delta_display": "+5.6%",
+          "z": 2.81,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 672.4254150390625,
+          "display": "$672.43",
+          "obs_date": "2025-11-26",
+          "delta": 8.3124,
+          "delta_display": "+8.3%",
+          "z": 0.62,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Equities",
+        "id": "breadth_50d",
+        "label": "Tracked universe above 50d MA",
+        "mode": "pp",
+        "now": 0.0,
+        "now_display": "0.00%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 0.0,
+          "display": "0.00%",
+          "obs_date": "2026-11-20",
+          "delta": 0.0,
+          "delta_display": "+0.00 pp",
+          "z": 0.0,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": 38.88888888888889,
+          "display": "38.89%",
+          "obs_date": "2025-11-26",
+          "delta": -38.8889,
+          "delta_display": "-38.89 pp",
+          "z": -0.91,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Equities",
+        "id": "ew_vs_cw_3m",
+        "label": "RSP minus SPY, 3m",
+        "mode": "pp",
+        "now": 4.423241616856243,
+        "now_display": "+4.4%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 3.2459578565493743,
+          "display": "+3.2%",
+          "obs_date": "2026-11-20",
+          "delta": 1.1773,
+          "delta_display": "+1.18 pp",
+          "z": 0.69,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": -3.6694934496709353,
+          "display": "-3.7%",
+          "obs_date": "2025-11-26",
+          "delta": 8.0927,
+          "delta_display": "+8.09 pp",
+          "z": 1.92,
+          "no_new_data": false
+        }
+      },
+      {
+        "group": "Equities",
+        "id": "sw_vs_semis_3m",
+        "label": "Software minus semis, 3m",
+        "mode": "pp",
+        "now": -1.8731341136805746,
+        "now_display": "-1.9%",
+        "obs_date": "2026-11-27",
+        "low_freq": false,
+        "1w": {
+          "value": 2.3018422745886724,
+          "display": "+2.3%",
+          "obs_date": "2026-11-20",
+          "delta": -4.175,
+          "delta_display": "-4.17 pp",
+          "z": -0.47,
+          "no_new_data": false
+        },
+        "1y": {
+          "value": -28.77220951688588,
+          "display": "-28.8%",
+          "obs_date": "2025-11-26",
+          "delta": 26.8991,
+          "delta_display": "+26.90 pp",
+          "z": 1.13,
+          "no_new_data": false
+        }
+      }
+    ],
+    "baskets": [
+      {
+        "id": "semiconductors",
+        "label": "Semiconductors",
+        "1w": 7.83,
+        "1y": 21.53
+      },
+      {
+        "id": "physical_infra",
+        "label": "Physical infrastructure",
+        "1w": 5.81,
+        "1y": 11.7
+      },
+      {
+        "id": "hyperscalers",
+        "label": "Hyperscalers",
+        "1w": 5.33,
+        "1y": -8.02
+      },
+      {
+        "id": "enterprise_software",
+        "label": "Enterprise software",
+        "1w": 10.37,
+        "1y": -9.68
+      },
+      {
+        "id": "SPY",
+        "label": "SPY",
+        "1w": 5.58,
+        "1y": 8.31
+      },
+      {
+        "id": "RSP",
+        "label": "RSP",
+        "1w": 5.27,
+        "1y": 16.47
+      },
+      {
+        "id": "EFA",
+        "label": "EFA",
+        "1w": 4.56,
+        "1y": 9.58
+      },
+      {
+        "id": "EEM",
+        "label": "EEM",
+        "1w": 7.91,
+        "1y": 9.21
+      }
+    ],
+    "factors": {
+      "ai_monetization": {
+        "label": "AI monetization",
+        "now": {
+          "score": 0,
+          "raw": 0.0
+        },
+        "1w": {
+          "score": 0,
+          "raw": 0.0
+        },
+        "1y": {
+          "score": -1,
+          "raw": -1.0
+        }
+      },
+      "ai_financing": {
+        "label": "AI financing sustainability",
+        "now": {
+          "score": null,
+          "raw": null
+        },
+        "1w": {
+          "score": null,
+          "raw": null
+        },
+        "1y": {
+          "score": null,
+          "raw": null
+        }
+      },
+      "corporate_credit": {
+        "label": "Corporate credit health",
+        "now": {
+          "score": -1,
+          "raw": -0.6
+        },
+        "1w": {
+          "score": -1,
+          "raw": -0.6
+        },
+        "1y": {
+          "score": 0,
+          "raw": 0.4
+        }
+      },
+      "sovereign_stability": {
+        "label": "Sovereign debt stability",
+        "now": {
+          "score": -1,
+          "raw": -0.6
+        },
+        "1w": {
+          "score": -1,
+          "raw": -0.6
+        },
+        "1y": {
+          "score": 0,
+          "raw": -0.4
+        }
+      },
+      "inflation_energy": {
+        "label": "Inflation and energy stability",
+        "now": {
+          "score": 0,
+          "raw": 0.0
+        },
+        "1w": {
+          "score": 0,
+          "raw": 0.0
+        },
+        "1y": {
+          "score": 1,
+          "raw": 0.5
+        }
+      },
+      "realized_productivity": {
+        "label": "Realized productivity",
+        "now": {
+          "score": 1,
+          "raw": 0.67
+        },
+        "1w": {
+          "score": 1,
+          "raw": 0.67
+        },
+        "1y": {
+          "score": 1,
+          "raw": 0.67
+        }
+      }
+    },
+    "scenarios": {
+      "A_ai_monetization": {
+        "title": "Successful AI monetization",
+        "1w": {
+          "balance": 4,
+          "supporting": [
+            "Labor productivity growth above 2% y/y",
+            "Credit markets stable",
+            "Real GDP growth above 2% y/y",
+            "Strong business investment in software/IP"
+          ],
+          "contradicting": []
+        },
+        "1y": {
+          "balance": 3,
+          "supporting": [
+            "Labor productivity growth above 2% y/y",
+            "Credit markets stable",
+            "Real GDP growth above 2% y/y",
+            "Strong business investment in software/IP"
+          ],
+          "contradicting": [
+            "Software lagging semis badly (monetization doubts)"
+          ]
+        },
+        "now": {
+          "balance": 4,
+          "supporting": [
+            "Labor productivity growth above 2% y/y",
+            "Credit markets stable",
+            "Real GDP growth above 2% y/y",
+            "Strong business investment in software/IP"
+          ],
+          "contradicting": []
+        }
+      },
+      "B_infra_bust": {
+        "title": "AI infrastructure investment bust",
+        "1w": {
+          "balance": 1,
+          "supporting": [
+            "Physical infrastructure underperforming"
+          ],
+          "contradicting": []
+        },
+        "1y": {
+          "balance": -1,
+          "supporting": [],
+          "contradicting": [
+            "Semis still leading software"
+          ]
+        },
+        "now": {
+          "balance": 1,
+          "supporting": [
+            "Physical infrastructure underperforming"
+          ],
+          "contradicting": []
+        }
+      },
+      "C_credit_deleveraging": {
+        "title": "Credit crisis and deleveraging",
+        "1w": {
+          "balance": -1,
+          "supporting": [],
+          "contradicting": [
+            "Financial conditions loose"
+          ]
+        },
+        "1y": {
+          "balance": -2,
+          "supporting": [],
+          "contradicting": [
+            "HY spreads benign",
+            "Financial conditions loose"
+          ]
+        },
+        "now": {
+          "balance": -1,
+          "supporting": [],
+          "contradicting": [
+            "Financial conditions loose"
+          ]
+        }
+      },
+      "D_monetary_debasement": {
+        "title": "Monetary debasement",
+        "1w": {
+          "balance": -2,
+          "supporting": [],
+          "contradicting": [
+            "High real yields (positive real return on Treasuries)",
+            "Long-run inflation expectations anchored"
+          ]
+        },
+        "1y": {
+          "balance": 0,
+          "supporting": [
+            "Gold rising strongly"
+          ],
+          "contradicting": [
+            "Long-run inflation expectations anchored"
+          ]
+        },
+        "now": {
+          "balance": -2,
+          "supporting": [],
+          "contradicting": [
+            "High real yields (positive real return on Treasuries)",
+            "Long-run inflation expectations anchored"
+          ]
+        }
+      },
+      "E_fiscal_stabilization": {
+        "title": "Fiscal stabilization",
+        "1w": {
+          "balance": -2,
+          "supporting": [],
+          "contradicting": [
+            "Debt/GDP rising",
+            "Interest burden above 18% of receipts"
+          ]
+        },
+        "1y": {
+          "balance": -1,
+          "supporting": [],
+          "contradicting": [
+            "Interest burden above 18% of receipts"
+          ]
+        },
+        "now": {
+          "balance": -2,
+          "supporting": [],
+          "contradicting": [
+            "Debt/GDP rising",
+            "Interest burden above 18% of receipts"
+          ]
+        }
+      }
+    },
+    "movers_1w": [
+      "spy",
+      "vix",
+      "gold",
+      "wti"
+    ],
+    "movers_1y": [
+      "ew_vs_cw_3m",
+      "hy_oas",
+      "dollar_etf",
+      "ig_oas",
+      "term_prem_10y",
+      "bbb_oas",
+      "real_10y",
+      "sw_vs_semis_3m"
+    ],
+    "new_releases_this_week": []
   }
 }
