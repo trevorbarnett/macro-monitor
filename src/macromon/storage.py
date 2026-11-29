@@ -60,7 +60,7 @@ class Store:
             for c in value_cols:
                 old, new = m[f"{c}_old"], m[c]
                 if pd.api.types.is_numeric_dtype(new):
-                    changed |= ~((new - old).abs() <= 1e-9 * new.abs().clip(lower=1))
+                    changed |= ~((new - old).abs() <= 1e-6 * new.abs().clip(lower=1))  # ignore float noise in re-served history
                 else:
                     changed |= new.astype(str) != old.astype(str)
             df = df[changed.values]
