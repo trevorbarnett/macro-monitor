@@ -1,12 +1,12 @@
 {
   "as_of": "2026-11-27",
-  "generated_at": "2026-11-29T17:59:32+00:00",
+  "generated_at": "2026-11-29T18:17:11+00:00",
   "synthetic": false,
   "price_source": "yahoo",
   "previous_report": null,
   "executive_summary": {
     "changed": [
-      "ALERT (warning): Semiconductor and software baskets both fell sharply",
+      "ALERT (warning): Semiconductor and software baskets both fell sharply over the past month",
       "AI monetization deteriorating over 20 trading days",
       "Corporate credit health deteriorating over 20 trading days",
       "Inflation and energy stability improving over 20 trading days"
@@ -14,7 +14,7 @@
     "overall": "deteriorating",
     "improving": 1,
     "deteriorating": 2,
-    "most_important": "Semiconductor and software baskets both fell sharply: A joint decline points to AI-wide de-rating rather than rotation between layers.",
+    "most_important": "Semiconductor and software baskets both fell sharply over the past month: A joint decline points to AI-wide de-rating rather than rotation between layers.",
     "critical_warnings": [],
     "next_week": [
       "2026-12-04: Employment Situation",
@@ -27,8 +27,8 @@
     "ai_monetization": {
       "key": "ai_monetization",
       "label": "AI monetization",
-      "score": 0,
-      "raw": 0.0,
+      "score": -1,
+      "raw": -0.5,
       "prior_raw": 0.5,
       "previous_report_score": null,
       "direction": "deteriorating",
@@ -45,7 +45,7 @@
         {
           "indicator": "sw_vs_semis_3m",
           "label": "Software minus semis, 3m",
-          "value": -1.8731341136805746,
+          "value": -1.873134113680564,
           "unit": "pct",
           "score": 0,
           "prior_score": 2,
@@ -57,9 +57,9 @@
         {
           "indicator": "hyper_vs_spy_3m",
           "label": "Hyperscalers vs SPY, 3m",
-          "value": -4.505325622699509,
+          "value": -9.058583012095756,
           "unit": "pct",
-          "score": 0,
+          "score": -1,
           "prior_score": -1,
           "method": "heuristic",
           "critical": false,
@@ -67,7 +67,7 @@
           "obs_date": "2026-11-27"
         }
       ],
-      "score_label": "Neutral / mixed"
+      "score_label": "Deteriorating"
     },
     "ai_financing": {
       "key": "ai_financing",
@@ -381,11 +381,11 @@
   "alerts": [
     {
       "id": "ai_baskets_selloff",
-      "title": "Semiconductor and software baskets both fell sharply",
+      "title": "Semiconductor and software baskets both fell sharply over the past month",
       "severity": "warning",
       "triggered_by": {
-        "semis_ret_1m": -20.967609285749024,
-        "software_ret_1m": -18.567667568461623
+        "semis_ret_1m": -20.967609285749045,
+        "software_ret_1m": -18.56766756846161
       },
       "why": "A joint decline points to AI-wide de-rating rather than rotation between layers.",
       "confirmations": [
@@ -1656,7 +1656,7 @@
       "id": "hyper_vs_spy_3m",
       "label": "Hyperscalers vs SPY, 3m",
       "unit": "pct",
-      "value": -4.5053,
+      "value": -9.0586,
       "obs_date": "2026-11-27",
       "age_days": 0,
       "stale": false,
@@ -1665,13 +1665,13 @@
       ],
       "transform": "rel_return",
       "error": null,
-      "display": "-4.5%"
+      "display": "-9.1%"
     },
     "infra_vs_spy_3m": {
       "id": "infra_vs_spy_3m",
       "label": "Physical infra vs SPY, 3m",
       "unit": "pct",
-      "value": -17.3494,
+      "value": -17.3493,
       "obs_date": "2026-11-27",
       "age_days": 0,
       "stale": false,
@@ -1948,7 +1948,9 @@
   "data_quality": {
     "unavailable": [],
     "stale": [],
-    "ingest_errors": []
+    "ingest_errors": [
+      "prices:META: no data"
+    ]
   },
   "changes": {
     "as_of": "2026-11-27",
@@ -2906,7 +2908,7 @@
           "no_new_data": false
         },
         "1y": {
-          "value": 672.4254150390625,
+          "value": 672.4254760742188,
           "display": "$672.43",
           "obs_date": "2025-11-26",
           "delta": 8.3124,
@@ -2934,12 +2936,12 @@
           "no_new_data": false
         },
         "1y": {
-          "value": 38.88888888888889,
-          "display": "38.89%",
+          "value": 41.17647058823529,
+          "display": "41.18%",
           "obs_date": "2025-11-26",
-          "delta": -38.8889,
-          "delta_display": "-38.89 pp",
-          "z": -0.91,
+          "delta": -41.1765,
+          "delta_display": "-41.18 pp",
+          "z": -0.97,
           "no_new_data": false
         }
       },
@@ -2962,7 +2964,7 @@
           "no_new_data": false
         },
         "1y": {
-          "value": -3.6694934496709353,
+          "value": -3.669494622223324,
           "display": "-3.7%",
           "obs_date": "2025-11-26",
           "delta": 8.0927,
@@ -2976,12 +2978,12 @@
         "id": "sw_vs_semis_3m",
         "label": "Software minus semis, 3m",
         "mode": "pp",
-        "now": -1.8731341136805746,
+        "now": -1.873134113680564,
         "now_display": "-1.9%",
         "obs_date": "2026-11-27",
         "low_freq": false,
         "1w": {
-          "value": 2.3018422745886724,
+          "value": 2.3018422745886475,
           "display": "+2.3%",
           "obs_date": "2026-11-20",
           "delta": -4.175,
@@ -2990,7 +2992,7 @@
           "no_new_data": false
         },
         "1y": {
-          "value": -28.77220951688588,
+          "value": -28.772214361249816,
           "display": "-28.8%",
           "obs_date": "2025-11-26",
           "delta": 26.8991,
@@ -3016,8 +3018,8 @@
       {
         "id": "hyperscalers",
         "label": "Hyperscalers",
-        "1w": 5.33,
-        "1y": -8.02
+        "1w": 3.65,
+        "1y": -11.35
       },
       {
         "id": "enterprise_software",
@@ -3054,12 +3056,12 @@
       "ai_monetization": {
         "label": "AI monetization",
         "now": {
-          "score": 0,
-          "raw": 0.0
+          "score": -1,
+          "raw": -0.5
         },
         "1w": {
-          "score": 0,
-          "raw": 0.0
+          "score": -1,
+          "raw": -0.5
         },
         "1y": {
           "score": -1,
