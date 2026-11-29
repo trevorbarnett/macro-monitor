@@ -27,11 +27,17 @@ class YahooProvider:
 
     name = "yahoo"
 
-    def history(self, tickers, start, end):
+    def history(self, tickers, start, end, _retry: bool = True):
+        import tempfile
+
         import yfinance as yf
 
+        # yfinance keeps a SQLite timezone cache; with threaded downloads it can fail with
+        # "database is locked" and silently drop tickers. Use a private cache and no threads,
+        # then retry anything still missing one ticker at a time.
+        yf.set_tz_cache_location(tempfile.mkdtemp(prefix="yf-tz-"))
         raw = yf.download(tickers, start=start.isoformat(), end=(end + dt.timedelta(days=1)).isoformat(),
-                          auto_adjust=False, actions=False, group_by="ticker", progress=False, threads=True)
+                          auto_adjust=False, actions=False, group_by="ticker", progress=False, threads=False)
         frames = []
         for t in tickers:
             try:
@@ -43,7 +49,13 @@ class YahooProvider:
             frames.append(pd.DataFrame({
                 "ticker": t, "date": sub.index.date, "close": sub["Close"].values,
                 "adj_close": sub["Adj Close"].values, "volume": sub["Volume"].values}))
-        return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+        out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+        missing = [t for t in tickers if out.empty or t not in set(out["ticker"])]
+        if missing and _retry:
+            log.warning("retrying tickers individually: %s", missing)
+            retried = [self.history([t], start, end, _retry=False) for t in missing]
+            out = pd.concat([out, *[r for r in retried if not r.empty]], ignore_index=True)
+        return out
 
 
 def ingest_prices(provider: PriceProvider, tickers: list[str], start: dt.date, end: dt.date,

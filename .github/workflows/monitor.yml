@@ -44,7 +44,10 @@ jobs:
       - name: Restore data store
         uses: actions/cache/restore@v4
         with:
-          path: data/live
+          # must list exactly the same paths as the save step, or the cache never matches
+          path: |
+            data/live/store
+            data/live/state
           key: store-${{ github.run_id }}
           restore-keys: store-
 
