@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+# raw data store lives in the Actions cache, never in git (licensed series, public repo)
+data/*
+!data/.gitkeep
+reports/demo/
+.env

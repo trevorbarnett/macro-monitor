@@ -1,0 +1,77 @@
+# Competing scenarios. Evidence rules use the same safe expression syntax as alerts.
+# No probabilities: scenarios can co-occur or happen in sequence. The engine reports
+# which evidence is present, which contradicts, what changed since the last report, and
+# which evidence could not be evaluated because data is missing.
+
+scenarios:
+  A_ai_monetization:
+    title: Successful AI monetization
+    supports:
+      - {when: "sw_vs_semis_3m > 5", text: "Software outperforming semis (value accruing to applications)"}
+      - {when: "productivity_yoy > 2", text: "Labor productivity growth above 2% y/y"}
+      - {when: "hy_oas < 400", text: "Credit markets stable"}
+      - {when: "real_gdp_yoy > 2", text: "Real GDP growth above 2% y/y"}
+      - {when: "ip_invest_yoy > 6", text: "Strong business investment in software/IP"}
+    contradicts:
+      - {when: "sw_vs_semis_3m < -10", text: "Software lagging semis badly (monetization doubts)"}
+      - {when: "productivity_yoy < 1", text: "Productivity growth weak"}
+      - {when: "hyper_vs_spy_3m < -10", text: "Hyperscalers underperforming the market"}
+    leading_indicators: [AI revenue disclosures, RPO growth, software margins, productivity revisions]
+    catalysts: [Hyperscaler earnings, BLS productivity release, enterprise AI surveys]
+    invalidation: Software revenue growth decelerates while capex keeps rising and productivity stays below trend for 4+ quarters.
+  B_infra_bust:
+    title: AI infrastructure investment bust
+    supports:
+      - {when: "semis_ret_1m < -10 and software_ret_1m > -5", text: "Semis selling off while software holds up"}
+      - {when: "infra_vs_spy_3m < -10", text: "Physical infrastructure underperforming"}
+      - {when: "sw_vs_semis_3m > 10", text: "Strong rotation from semis into software"}
+    contradicts:
+      - {when: "infra_vs_spy_3m > 5", text: "Infrastructure names still outperforming"}
+      - {when: "sw_vs_semis_3m < -5", text: "Semis still leading software"}
+    leading_indicators: [Capex guidance, GPU pricing / rental rates, data-center lease cancellations]
+    catalysts: [NVDA and hyperscaler guidance, TSMC monthly sales]
+    invalidation: Capex guidance continues to rise and is funded from operating cash flow.
+  C_credit_deleveraging:
+    title: Credit crisis and deleveraging
+    supports:
+      - {when: "hy_oas > 550", text: "HY spreads in elevated-stress range"}
+      - {when: "hy_oas_chg20d > 75", text: "HY spreads widening fast"}
+      - {when: "nfci > 0", text: "Financial conditions tighter than average"}
+      - {when: "spy_drawdown < -15", text: "Equities in a significant drawdown"}
+      - {when: "ydg_regime == 'falling_yields_wider_credit'", text: "Falling yields with wider credit (flight to quality)"}
+      - {when: "sloos_ci > 20", text: "Banks tightening C&I lending standards"}
+    contradicts:
+      - {when: "hy_oas < 350", text: "HY spreads benign"}
+      - {when: "hy_oas_chg20d < -25", text: "Spreads tightening"}
+      - {when: "nfci < -0.35", text: "Financial conditions loose"}
+    leading_indicators: [HY/BBB spreads, issuance windows, default rates, SLOOS]
+    catalysts: [Large refinancing calendars, rating downgrades, bank earnings]
+    invalidation: Spreads stay benign through a growth slowdown and refinancing proceeds at stable cost.
+  D_monetary_debasement:
+    title: Monetary debasement
+    supports:
+      - {when: "ydg_regime == 'sovereign_confidence'", text: "Rising yields, weaker dollar, rising gold"}
+      - {when: "gold_chg20d > 5", text: "Gold rising strongly"}
+      - {when: "real_10y < 0.5 and core_pce_yoy > 3", text: "Low real yields despite elevated inflation"}
+      - {when: "fed_assets_chg13w > 3", text: "Fed balance sheet expanding"}
+      - {when: "fwd_5y5y > 2.8", text: "Long-run inflation expectations drifting up"}
+    contradicts:
+      - {when: "real_10y > 2", text: "High real yields (positive real return on Treasuries)"}
+      - {when: "dollar_broad_chg20d > 2", text: "Dollar strengthening"}
+      - {when: "fwd_5y5y < 2.4", text: "Long-run inflation expectations anchored"}
+    leading_indicators: [Real yields, 5y5y, gold vs real-yield divergence, Fed balance sheet, foreign Treasury holdings]
+    catalysts: [FOMC, QT changes, Treasury refunding, TIC data]
+    invalidation: Real yields stay positive and inflation expectations stay anchored while deficits persist.
+  E_fiscal_stabilization:
+    title: Fiscal stabilization
+    supports:
+      - {when: "debt_gdp_chg4q < 0", text: "Debt/GDP falling over the past year"}
+      - {when: "term_prem_chg60d < -0.20", text: "Term premium falling"}
+      - {when: "interest_to_receipts < 15", text: "Interest burden below 15% of receipts"}
+    contradicts:
+      - {when: "debt_gdp_chg4q > 2", text: "Debt/GDP rising"}
+      - {when: "term_prem_chg60d > 0.30", text: "Term premium rising"}
+      - {when: "interest_to_receipts > 18", text: "Interest burden above 18% of receipts"}
+    leading_indicators: [CBO baseline, monthly Treasury statement, refunding size, term premium]
+    catalysts: [Budget legislation, CBO updates, quarterly refunding announcement]
+    invalidation: Deficits widen at full employment and term premium keeps rising.

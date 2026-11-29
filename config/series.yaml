@@ -1,0 +1,51 @@
+# FRED series ingested in Phase 1. `scale` converts to the unit used internally
+# (e.g. ICE BofA OAS is published in percent; we store basis points).
+# `freq` drives staleness checks: max_age_days before a value is flagged stale.
+
+fred:
+  # --- Credit & financial stress ---
+  BAMLH0A0HYM2: {name: US High Yield OAS, unit: bps, scale: 100, freq: daily, max_age_days: 5, category: credit}
+  BAMLC0A0CM:   {name: US Investment Grade OAS, unit: bps, scale: 100, freq: daily, max_age_days: 5, category: credit}
+  BAMLC0A4CBBB: {name: US BBB OAS, unit: bps, scale: 100, freq: daily, max_age_days: 5, category: credit}
+  NFCI:         {name: Chicago Fed National Financial Conditions Index, unit: index, scale: 1, freq: weekly, max_age_days: 12, category: credit}
+  VIXCLS:       {name: CBOE VIX, unit: index, scale: 1, freq: daily, max_age_days: 5, category: credit}
+  DRTSCILM:     {name: SLOOS net % tightening C&I loans (large/mid firms), unit: pct, scale: 1, freq: quarterly, max_age_days: 200, category: credit}
+  # --- Rates, Fed, dollar ---
+  DGS3MO:   {name: 3M Treasury yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  DGS2:     {name: 2Y Treasury yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  DGS5:     {name: 5Y Treasury yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  DGS10:    {name: 10Y Treasury yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  DGS30:    {name: 30Y Treasury yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  DFII10:   {name: 10Y TIPS real yield, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  T10YIE:   {name: 10Y breakeven inflation, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: inflation}
+  T5YIFR:   {name: 5Y5Y forward inflation expectation, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: inflation}
+  T10Y2Y:   {name: 10Y-2Y spread, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  T10Y3M:   {name: 10Y-3M spread, unit: pct, scale: 1, freq: daily, max_age_days: 5, category: rates}
+  THREEFYTP10: {name: 10Y term premium (Kim-Wright), unit: pct, scale: 1, freq: daily, max_age_days: 21, category: rates}
+  WALCL:    {name: Fed total assets, unit: usd_mn, scale: 1, freq: weekly, max_age_days: 12, category: fed}
+  FEDFUNDS: {name: Effective fed funds (monthly), unit: pct, scale: 1, freq: monthly, max_age_days: 45, category: fed}
+  DFF:      {name: Effective fed funds (daily), unit: pct, scale: 1, freq: daily, max_age_days: 5, category: fed}
+  DTWEXBGS: {name: Nominal broad dollar index, unit: index, scale: 1, freq: daily, max_age_days: 12, category: fx}
+  # --- Fiscal ---
+  GFDEGDQ188S: {name: Federal debt % of GDP, unit: pct, scale: 1, freq: quarterly, max_age_days: 240, category: fiscal}
+  A091RC1Q027SBEA: {name: Federal interest payments (SAAR), unit: usd_bn, scale: 1, freq: quarterly, max_age_days: 215, category: fiscal}
+  FGRECPT:  {name: Federal current receipts (SAAR), unit: usd_bn, scale: 1, freq: quarterly, max_age_days: 215, category: fiscal}
+  MTSDS133FMS: {name: Monthly federal surplus/deficit, unit: usd_mn, scale: 1, freq: monthly, max_age_days: 75, category: fiscal}
+  # --- Inflation, energy ---
+  CPIAUCSL: {name: CPI all items, unit: index, scale: 1, freq: monthly, max_age_days: 75, category: inflation}
+  CPILFESL: {name: Core CPI, unit: index, scale: 1, freq: monthly, max_age_days: 75, category: inflation}
+  PCEPI:    {name: PCE price index, unit: index, scale: 1, freq: monthly, max_age_days: 95, category: inflation}
+  PCEPILFE: {name: Core PCE price index, unit: index, scale: 1, freq: monthly, max_age_days: 95, category: inflation}
+  CES0500000003: {name: "Avg hourly earnings (private)", unit: usd, scale: 1, freq: monthly, max_age_days: 70, category: inflation}
+  DCOILBRENTEU: {name: Brent crude, unit: usd, scale: 1, freq: daily, max_age_days: 10, category: energy}
+  DCOILWTICO:   {name: WTI crude, unit: usd, scale: 1, freq: daily, max_age_days: 10, category: energy}
+  DHHNGSP:      {name: Henry Hub natural gas, unit: usd, scale: 1, freq: daily, max_age_days: 10, category: energy}
+  # --- Productivity & growth ---
+  OPHNFB:   {name: Nonfarm business output per hour, unit: index, scale: 1, freq: quarterly, max_age_days: 215, category: productivity}
+  ULCNFB:   {name: Nonfarm business unit labor costs, unit: index, scale: 1, freq: quarterly, max_age_days: 215, category: productivity}
+  GDPC1:    {name: Real GDP, unit: usd_bn, scale: 1, freq: quarterly, max_age_days: 215, category: productivity}
+  Y001RC1Q027SBEA: {name: Private investment in IP products (nominal), unit: usd_bn, scale: 1, freq: quarterly, max_age_days: 215, category: productivity}
+
+# Releases tracked for the forward watchlist (resolved to FRED release ids at runtime via
+# fred/series/release, so no release ids are hard-coded).
+watchlist_release_series: [CPIAUCSL, PCEPI, PAYEMS, GDPC1, OPHNFB, MTSDS133FMS, DRTSCILM]

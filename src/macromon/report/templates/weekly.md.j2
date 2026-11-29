@@ -1,0 +1,166 @@
+{%- macro rows(ids) -%}
+| Indicator | Value | Observed | Note |
+|---|---:|---|---|
+{% for i in ids if i in ind -%}
+{%- set r = ind[i] -%}
+| {{ r.label }} ⟦spark:{{ i }}⟧ | {{ r.display }} | {{ r.obs_date or "-" }} | {{ "stale" if r.stale and r.value is not none else ("unavailable" if r.value is none else "") }} |
+{% endfor %}
+{%- endmacro -%}
+# Macro Regime & AI Economic Monitor — Weekly Report
+
+**Week ending {{ p.as_of }}** · generated {{ p.generated_at }} · narrative: {{ narrator }}{% if p.previous_report %} · compared with report of {{ p.previous_report }}{% endif %}
+
+{% if p.synthetic -%}
+> **ILLUSTRATIVE DATA — NOT REAL MARKET OBSERVATIONS.** This report was generated from the deterministic synthetic dataset to demonstrate the format and logic. No figure in it describes actual markets.
+{%- endif %}
+
+Labels used below: **[Fact]** observed data · **[Signal]** calculated from rules · **[Interpretation]** reading of signals · **[Hypothesis]** scenario evidence · **[Uncertainty]** known gaps.
+
+## 1. Executive summary
+
+{% if es.critical_warnings -%}
+> **Critical warnings [Signal]:** {{ es.critical_warnings | join("; ") }}
+{% endif %}
+**What materially changed [Signal]**
+{% for c in es.changed %}
+- {{ c }}
+{%- endfor %}
+
+**Direction [Interpretation]:** {{ narrative.direction }}
+
+**Most important development [Interpretation]:** {{ narrative.top }}
+
+**Next week**
+{% for n in es.next_week %}
+- {{ n }}
+{%- endfor %}
+
+## 2. Macro regime scorecard [Signal]
+
+| Factor | Score | Prior | Direction (20d) | Confidence | Freshness | Method |
+|---|:---:|:---:|---|---|---|---|
+{% for k, f in p.factors.items() -%}
+| {{ f.label }} | {{ "%+d"|format(f.score) if f.score is not none else "—" }} {{ f.score_label }} | {{ "%+d"|format(f.previous_report_score) if f.previous_report_score is not none else "—" }} | {{ f.direction }} | {{ f.confidence }} | {{ f.freshness }} | {{ f.methods.heuristic }} heuristic / {{ f.methods.percentile }} pctile / {{ f.methods.calibrated }} calibrated |
+{% endfor %}
+Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving · +2 strong. "Prior" is the previous stored report's score. Factor scores are the rounded mean of component scores; critical components are surfaced separately and never averaged away.
+
+{% for k, f in p.factors.items() -%}
+**{{ f.label }}** — {{ factor_text[k] }}{% if f.note %} *{{ f.note }}*{% endif %}
+
+{% endfor %}
+## 3. AI economy
+
+**Equity rotation [Fact]**
+
+| Basket | 1w | 1m | 3m | 12m | vs SPY 3m | Vol 1m | Drawdown |
+|---|---:|---:|---:|---:|---:|---:|---:|
+{% for b in baskets -%}
+| {{ b.label }} | {{ b.r1w }} | {{ b.r1m }} | {{ b.r3m }} | {{ b.r12m }} | {{ b.rel3m }} | {{ b.vol }} | {{ b.dd }} |
+{% endfor %}
+{{ rows(["sw_vs_semis_1m", "sw_vs_semis_3m", "ew_vs_cw_3m", "breadth_50d", "spy_vol_1m"]) }}
+**Rotation diagnosis [Interpretation]:** *{{ p.rotation.state }}* — {{ p.rotation.text }}
+
+**Investment sustainability and monetization [Uncertainty]:** Company fundamentals (capex/OCF, debt financing, RPO, AI revenue disclosures) are Phase 2 (SEC EDGAR). Market-implied proxies only this week.
+
+**Productivity evidence [Fact]** — measures stage 4 (realized economic output) only; stages 1–3 (adoption, task efficiency, organizational throughput) need survey and sector data (Phase 3).
+
+{{ rows(["productivity_yoy", "productivity_qoq_ann", "ulc_yoy", "real_gdp_yoy", "ip_invest_yoy"]) }}
+*[Uncertainty] Quarterly, lagged and revised; aggregate data cannot attribute productivity changes to AI.*
+
+## 4. Credit and liquidity
+
+{{ rows(["hy_oas", "hy_oas_chg5d", "hy_oas_chg20d", "hy_oas_pct3y", "ig_oas", "ig_oas_chg20d", "bbb_oas", "bbb_oas_pct3y", "nfci", "vix", "sloos_ci"]) }}
+**Stress state [Signal]:** *{{ p.credit.state }}* — {{ p.credit.text }}
+
+{{ narrative.credit }}
+
+*[Uncertainty] FRED carries only ~3 years of ICE BofA history since April 2026, so percentile ranks cover one cycle segment and HY bands remain uncalibrated heuristics.*
+
+## 5. Sovereign debt and monetary conditions
+
+**Treasuries and the Fed [Fact]**
+
+{{ rows(["ust_3m", "ust_2y", "ust_10y", "ust_30y", "ust_10y_chg5d", "ust_10y_chg20d", "ust_30y_chg20d", "real_10y", "curve_10y2y", "curve_10y3m", "term_prem_10y", "term_prem_chg60d", "fed_funds", "fed_assets_chg13w"]) }}
+**Rates decomposition [Interpretation]:** {{ p.rates_text }}
+
+**Yield–dollar–gold regime [Signal]:** *{{ (p.ydg.regime or "n/a") | replace("_", " ") }}* — {{ p.ydg.text }} {{ p.ydg.caveat }}
+
+{{ rows(["dollar_etf_chg20d", "dollar_broad_chg20d", "gold_chg20d"]) }}
+**Fiscal [Fact]**
+
+{{ rows(["debt_gdp", "debt_gdp_chg4q", "interest_to_receipts", "deficit_12m"]) }}
+**Inflation [Fact]**
+
+{{ rows(["cpi_yoy", "core_cpi_yoy", "core_cpi_3m_ann", "pce_yoy", "core_pce_yoy", "wages_yoy", "breakeven_10y", "fwd_5y5y"]) }}
+{{ narrative.sovereign }}
+
+## 6. Geopolitical developments and commodities
+
+{{ rows(["brent", "brent_chg5d", "brent_chg60d", "wti", "natgas_chg20d"]) }}
+*[Uncertainty] News and geopolitical monitoring is Phase 3. This section currently reports energy price signals only; it does not yet identify causes. A 60-day move separates persistent shocks from short-lived spikes only roughly.*
+
+## 7. Scenario assessment [Hypothesis]
+
+No probabilities are assigned; scenarios can co-occur or follow one another.
+
+| Scenario | For | Against | Net | Prior net | Data |
+|---|:---:|:---:|:---:|:---:|---|
+{% for k, s in p.scenarios.items() -%}
+| {{ s.title }} | {{ s.supporting|length }} | {{ s.contradicting|length }} | {{ "%+d"|format(s.balance) }} | {{ "%+d"|format(s.prior_balance) if s.prior_balance is not none else "—" }} | {{ s.data_quality }} |
+{% endfor %}
+{% for k, s in p.scenarios.items() %}
+**{{ s.title }}**
+{% if s.supporting %}- Supporting: {{ s.supporting | join("; ") }}{% endif %}
+{% if s.contradicting %}- Contradicting: {{ s.contradicting | join("; ") }}{% endif %}
+{% if s.gained %}- New since last report: {{ s.gained | join("; ") }}{% endif %}
+{% if s.lost %}- No longer present: {{ s.lost | join("; ") }}{% endif %}
+{% if s.unevaluable %}- Not evaluable (missing data): {{ s.unevaluable | join("; ") }}{% endif %}
+- Would invalidate: {{ s.invalidation }}
+- Leading indicators: {{ s.leading_indicators | join(", ") }} · Catalysts: {{ s.catalysts | join(", ") }}
+{% endfor %}
+
+## 8. Contrarian evidence
+
+{% if p.dominant_scenario %}Scenario with the most net support this week: **{{ p.dominant_scenario }}**. Challenges and competing readings of the same data:{% endif %}
+{% for c in p.contrarian %}
+- {{ c }}
+{%- endfor %}
+
+## 9. Forward watchlist
+
+{% if p.watchlist -%}
+| Date | Release |
+|---|---|
+{% for w in p.watchlist -%}
+| {{ w.date }} | {{ w.release }} |
+{% endfor %}
+{%- else -%}
+Economic release calendar requires a live FRED connection (not available for this run).
+{%- endif %}
+*Earnings dates, Treasury auctions and Fed meetings are added in Phase 2 (`config/calendar.yaml`).*
+
+## 10. Sources
+
+| Series | Source | Last observation | Source last updated |
+|---|---|---|---|
+{% for s in p.sources -%}
+| {{ s.name }} | [{{ s.id }}]({{ s.url }}) | {{ s.last_obs }} | {{ s.last_updated }} |
+{% endfor %}
+Prices: {{ p.price_source }} (split- and dividend-adjusted closes).
+
+## Appendix: alerts and data quality
+
+{% if p.alerts -%}
+| Alert | Severity | Status | Triggered by | Confirmation |
+|---|---|---|---|---|
+{% for a in p.alerts -%}
+| {{ a.title }} | {{ a.severity }} | {{ "suppressed (" ~ a.suppress_reason ~ ")" if a.suppressed else "active" }} | {% for k, v in a.triggered_by.items() %}{{ ind[k].display if k in ind else v }} ({{ k }}){% if not loop.last %}, {% endif %}{% endfor %} | {% for c in a.confirmations %}{{ c.label }}: {{ ind[c.id].display if c.id in ind else c.value }}{% if not loop.last %}; {% endif %}{% endfor %} |
+{% endfor %}
+{% else %}No alerts fired.
+{% endif %}
+- Unavailable indicators: {{ p.data_quality.unavailable | join(", ") or "none" }}
+- Stale indicators: {{ p.data_quality.stale | join(", ") or "none" }}
+- Ingest errors: {{ p.data_quality.ingest_errors | join("; ") or "none" }}
+- Alert rules not evaluable: {{ p.unevaluable_alerts | join(", ") or "none" }}
+
+*Monitoring and research output, not investment advice. Thresholds are uncalibrated heuristics unless marked calibrated.*

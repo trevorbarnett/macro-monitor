@@ -1,0 +1,60 @@
+# Equity universe with point-in-time basket membership.
+# Each member has `start` (inclusive) and optional `end` (exclusive) dates so that
+# historical basket returns use only the constituents that were in the basket at the time
+# (avoids survivorship / look-ahead bias when constituents are added or removed).
+#
+# Tickers verified as listed in late 2026; re-verify on every change. AI model providers:
+# as of Nov 2026 no frontier model developer is listed in the US (Anthropic IPO reported as
+# scheduled; OpenAI pre-IPO). Basket is defined but empty until a listing exists; add members
+# with a start date equal to the first full trading day after listing.
+
+baskets:
+  semiconductors:
+    label: Semiconductors
+    weighting: equal
+    members:
+      - {ticker: NVDA, start: 2015-01-01}
+      - {ticker: AMD,  start: 2015-01-01}
+      - {ticker: AVGO, start: 2015-01-01}
+      - {ticker: TSM,  start: 2015-01-01}
+      - {ticker: ASML, start: 2015-01-01}
+  physical_infra:
+    label: Physical infrastructure
+    weighting: equal
+    members:
+      - {ticker: VRT, start: 2020-02-10}
+      - {ticker: ETN, start: 2015-01-01}
+      - {ticker: GEV, start: 2024-04-02}   # spun off from GE on 2024-04-02
+  hyperscalers:
+    label: Hyperscalers
+    weighting: equal
+    members:
+      - {ticker: MSFT,  start: 2015-01-01}
+      - {ticker: AMZN,  start: 2015-01-01}
+      - {ticker: GOOGL, start: 2015-01-01}
+      - {ticker: META,  start: 2015-01-01}
+      - {ticker: ORCL,  start: 2015-01-01}
+  model_providers:
+    label: AI model providers
+    weighting: equal
+    members: []   # pending listings - see header note
+  enterprise_software:
+    label: Enterprise software
+    weighting: equal
+    members:
+      - {ticker: CRM,  start: 2015-01-01}
+      - {ticker: NOW,  start: 2015-01-01}
+      - {ticker: ADBE, start: 2015-01-01}
+      - {ticker: PLTR, start: 2020-10-01}
+      - {ticker: SNOW, start: 2020-09-17}
+
+benchmarks:
+  SPY: S&P 500 (cap-weighted)
+  RSP: S&P 500 (equal-weighted)
+  EFA: Developed ex-US
+  EEM: Emerging markets
+
+# Market proxies used where FRED is lagged or unavailable.
+proxies:
+  GLD: Gold (FRED no longer carries LBMA gold prices)
+  UUP: US dollar (timelier than weekly-published DTWEXBGS)

@@ -1,0 +1,88 @@
+# Indicator registry. Every report number traces back to an entry here.
+#
+# input:      fred:<SERIES> | px:<TICKER> | basket:<BASKET> | fn:<python function>
+# transform:  level | diff | pct_change | yoy | ann_change | pctrank | rel_return | vol | drawdown
+# window:     observations of the input's native frequency (daily = trading days)
+# method:     how the indicator is used in scoring -
+#             heuristic  = hand-set threshold, not yet calibrated
+#             percentile = scored against its own trailing history (not backtested)
+#             calibrated = thresholds validated by backtest (none yet in Phase 1)
+
+indicators:
+  # ---------- Credit ----------
+  hy_oas:          {input: fred:BAMLH0A0HYM2, transform: level, unit: bps, label: HY OAS}
+  hy_oas_chg5d:    {input: fred:BAMLH0A0HYM2, transform: diff, window: 5,  unit: bps, label: HY OAS 5d change}
+  hy_oas_chg20d:   {input: fred:BAMLH0A0HYM2, transform: diff, window: 20, unit: bps, label: HY OAS 20d change}
+  hy_oas_pct3y:    {input: fred:BAMLH0A0HYM2, transform: pctrank, window: 756, unit: pctile, label: HY OAS 3y percentile}
+  ig_oas:          {input: fred:BAMLC0A0CM, transform: level, unit: bps, label: IG OAS}
+  ig_oas_chg20d:   {input: fred:BAMLC0A0CM, transform: diff, window: 20, unit: bps, label: IG OAS 20d change}
+  bbb_oas:         {input: fred:BAMLC0A4CBBB, transform: level, unit: bps, label: BBB OAS}
+  bbb_oas_pct3y:   {input: fred:BAMLC0A4CBBB, transform: pctrank, window: 756, unit: pctile, label: BBB OAS 3y percentile}
+  nfci:            {input: fred:NFCI, transform: level, unit: index, label: Chicago Fed NFCI}
+  vix:             {input: fred:VIXCLS, transform: level, unit: index, label: VIX}
+  sloos_ci:        {input: fred:DRTSCILM, transform: level, unit: pct, label: SLOOS net % tightening (C&I)}
+
+  # ---------- Rates / sovereign ----------
+  ust_3m:          {input: fred:DGS3MO, transform: level, unit: pct, label: 3M yield}
+  ust_2y:          {input: fred:DGS2, transform: level, unit: pct, label: 2Y yield}
+  ust_10y:         {input: fred:DGS10, transform: level, unit: pct, label: 10Y yield}
+  ust_30y:         {input: fred:DGS30, transform: level, unit: pct, label: 30Y yield}
+  ust_2y_chg5d:    {input: fred:DGS2, transform: diff, window: 5, unit: pct, label: 2Y 5d change}
+  ust_10y_chg5d:   {input: fred:DGS10, transform: diff, window: 5, unit: pct, label: 10Y 5d change}
+  ust_10y_chg20d:  {input: fred:DGS10, transform: diff, window: 20, unit: pct, label: 10Y 20d change}
+  ust_30y_chg20d:  {input: fred:DGS30, transform: diff, window: 20, unit: pct, label: 30Y 20d change}
+  real_10y:        {input: fred:DFII10, transform: level, unit: pct, label: 10Y real yield}
+  real_10y_chg20d: {input: fred:DFII10, transform: diff, window: 20, unit: pct, label: 10Y real yield 20d change}
+  curve_10y2y:     {input: fred:T10Y2Y, transform: level, unit: pct, label: 10Y-2Y slope}
+  curve_10y3m:     {input: fred:T10Y3M, transform: level, unit: pct, label: 10Y-3M slope}
+  curve_10y2y_chg20d: {input: fred:T10Y2Y, transform: diff, window: 20, unit: pct, label: 10Y-2Y 20d change}
+  term_prem_10y:   {input: fred:THREEFYTP10, transform: level, unit: pct, label: 10Y term premium (KW)}
+  term_prem_chg60d: {input: fred:THREEFYTP10, transform: diff, window: 60, unit: pct, label: Term premium 60d change}
+  fed_funds:       {input: fred:DFF, transform: level, unit: pct, label: Effective fed funds}
+  fed_assets_chg13w: {input: fred:WALCL, transform: pct_change, window: 13, unit: pct, label: Fed balance sheet 13w change}
+  dollar_broad_chg20d: {input: fred:DTWEXBGS, transform: pct_change, window: 20, unit: pct, label: Broad dollar 20d change}
+  dollar_etf_chg20d:   {input: px:UUP, transform: pct_change, window: 20, unit: pct, label: UUP 20d change}
+  gold_chg20d:     {input: px:GLD, transform: pct_change, window: 20, unit: pct, label: Gold (GLD) 20d change}
+  gold_chg5d:      {input: px:GLD, transform: pct_change, window: 5, unit: pct, label: Gold (GLD) 5d change}
+  dollar_etf_chg5d: {input: px:UUP, transform: pct_change, window: 5, unit: pct, label: UUP 5d change}
+  ydg_regime:      {input: fn:yield_dollar_gold_regime, transform: level, unit: code, label: Yield-dollar-gold regime}
+  debt_gdp:        {input: fred:GFDEGDQ188S, transform: level, unit: pct, label: Federal debt % GDP}
+  debt_gdp_chg4q:  {input: fred:GFDEGDQ188S, transform: diff, window: 4, unit: pp, label: Debt/GDP 4q change}
+  interest_to_receipts: {input: fn:interest_to_receipts, transform: level, unit: pct, label: Federal interest / receipts}
+  deficit_12m:     {input: fn:deficit_12m, transform: level, unit: usd_bn, label: "Federal surplus (+) / deficit (-), trailing 12m"}
+
+  # ---------- Inflation & energy ----------
+  cpi_yoy:         {input: fred:CPIAUCSL, transform: yoy, window: 12, unit: pct, label: CPI y/y}
+  core_cpi_yoy:    {input: fred:CPILFESL, transform: yoy, window: 12, unit: pct, label: Core CPI y/y}
+  core_cpi_3m_ann: {input: fred:CPILFESL, transform: ann_change, window: 3, periods_per_year: 12, unit: pct, label: Core CPI 3m annualized}
+  pce_yoy:         {input: fred:PCEPI, transform: yoy, window: 12, unit: pct, label: PCE y/y}
+  core_pce_yoy:    {input: fred:PCEPILFE, transform: yoy, window: 12, unit: pct, label: Core PCE y/y}
+  wages_yoy:       {input: fred:CES0500000003, transform: yoy, window: 12, unit: pct, label: Avg hourly earnings y/y}
+  breakeven_10y:   {input: fred:T10YIE, transform: level, unit: pct, label: 10Y breakeven}
+  fwd_5y5y:        {input: fred:T5YIFR, transform: level, unit: pct, label: 5y5y forward inflation}
+  brent:           {input: fred:DCOILBRENTEU, transform: level, unit: usd, label: Brent}
+  brent_chg60d:    {input: fred:DCOILBRENTEU, transform: pct_change, window: 60, unit: pct, label: Brent 60d change}
+  brent_chg5d:     {input: fred:DCOILBRENTEU, transform: pct_change, window: 5, unit: pct, label: Brent 5d change}
+  wti:             {input: fred:DCOILWTICO, transform: level, unit: usd, label: WTI}
+  natgas_chg20d:   {input: fred:DHHNGSP, transform: pct_change, window: 20, unit: pct, label: Henry Hub 20d change}
+
+  # ---------- Productivity & growth ----------
+  productivity_yoy: {input: fred:OPHNFB, transform: yoy, window: 4, unit: pct, label: Labor productivity y/y}
+  productivity_qoq_ann: {input: fred:OPHNFB, transform: ann_change, window: 1, periods_per_year: 4, unit: pct, label: Labor productivity q/q ann.}
+  ulc_yoy:         {input: fred:ULCNFB, transform: yoy, window: 4, unit: pct, label: Unit labor costs y/y}
+  real_gdp_yoy:    {input: fred:GDPC1, transform: yoy, window: 4, unit: pct, label: Real GDP y/y}
+  ip_invest_yoy:   {input: fred:Y001RC1Q027SBEA, transform: yoy, window: 4, unit: pct, label: IP-products investment y/y (nominal)}
+
+  # ---------- Equity rotation ----------
+  spy_ret_1w:      {input: px:SPY, transform: pct_change, window: 5, unit: pct, label: SPY 1w}
+  spy_ret_1m:      {input: px:SPY, transform: pct_change, window: 21, unit: pct, label: SPY 1m}
+  spy_drawdown:    {input: px:SPY, transform: drawdown, window: 252, unit: pct, label: SPY drawdown from 52w high}
+  spy_vol_1m:      {input: px:SPY, transform: vol, window: 21, unit: pct, label: SPY 1m realized vol}
+  ew_vs_cw_3m:     {input: fn:ew_vs_cw, transform: level, window: 63, unit: pct, label: "RSP minus SPY, 3m"}
+  sw_vs_semis_1m:  {input: fn:software_vs_semis, transform: level, window: 21, unit: pct, label: "Software minus semis, 1m"}
+  sw_vs_semis_3m:  {input: fn:software_vs_semis, transform: level, window: 63, unit: pct, label: "Software minus semis, 3m"}
+  semis_ret_1m:    {input: basket:semiconductors, transform: pct_change, window: 21, unit: pct, label: Semis basket 1m}
+  software_ret_1m: {input: basket:enterprise_software, transform: pct_change, window: 21, unit: pct, label: Software basket 1m}
+  hyper_vs_spy_3m: {input: basket:hyperscalers, transform: rel_return, window: 63, benchmark: SPY, unit: pct, label: "Hyperscalers vs SPY, 3m"}
+  infra_vs_spy_3m: {input: basket:physical_infra, transform: rel_return, window: 63, benchmark: SPY, unit: pct, label: "Physical infra vs SPY, 3m"}
+  breadth_50d:     {input: fn:breadth_above_50d, transform: level, unit: pct, label: Tracked universe above 50d MA}
