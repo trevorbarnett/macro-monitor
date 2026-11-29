@@ -90,42 +90,42 @@ alerts:
   cooldown_days: 5
   rules:
     - id: hy_widening_5d
-      title: High-yield spreads widened sharply
+      title: High-yield spreads widened sharply over 5 trading days
       when: "hy_oas_chg5d > 50"
       severity: {warning: "hy_oas_chg5d > 50", critical: "hy_oas_chg5d > 100"}
       why: Rapid HY widening has preceded broader credit tightening; it raises refinancing costs for leveraged issuers.
       confirm: [ig_oas_chg20d, vix, spy_ret_1w, nfci]
       next: Watch IG/BBB spreads, primary-market issuance and bank lending standards.
     - id: ust10_jump_5d
-      title: 10-year Treasury yield jumped
+      title: 10-year Treasury yield jumped over 5 trading days
       when: "ust_10y_chg5d > 0.30"
       severity: {warning: "ust_10y_chg5d > 0.30", critical: "ust_10y_chg5d > 0.50"}
       why: A fast rise in long yields tightens financial conditions and raises federal refinancing costs.
       confirm: [ust_2y_chg5d, real_10y_chg20d, term_prem_chg60d, dollar_etf_chg5d]
       next: Separate policy-path repricing (2Y) from term premium; watch next auctions.
     - id: yields_up_dollar_down
-      title: Yields rising while the dollar weakens
+      title: Yields rising while the dollar weakens (5 trading days)
       when: "ust_10y_chg5d > 0.15 and dollar_etf_chg5d < -1.0"
       severity: {warning: "ust_10y_chg5d > 0.15 and dollar_etf_chg5d < -1.0", critical: "ust_10y_chg5d > 0.25 and dollar_etf_chg5d < -1.5 and gold_chg5d > 2"}
       why: Higher yields with a weaker dollar can signal softer demand for dollar assets rather than growth or tightening.
       confirm: [gold_chg5d, term_prem_chg60d, breakeven_10y]
       next: Check TIC flows, auction tails and FX hedging costs before inferring a confidence shock.
     - id: ai_baskets_selloff
-      title: Semiconductor and software baskets both fell sharply
+      title: Semiconductor and software baskets both fell sharply over the past month
       when: "semis_ret_1m < -10 and software_ret_1m < -10"
       severity: {warning: "semis_ret_1m < -10 and software_ret_1m < -10", critical: "semis_ret_1m < -20 and software_ret_1m < -20"}
       why: A joint decline points to AI-wide de-rating rather than rotation between layers.
       confirm: [spy_ret_1m, hy_oas_chg20d, breadth_50d]
       next: Check whether the selloff is valuation compression or earnings revisions; watch credit.
     - id: credit_and_equity_down
-      title: Credit spreads widening alongside equity declines
+      title: Credit spreads widening alongside equity declines (past week)
       when: "hy_oas_chg5d > 25 and spy_ret_1w < -3"
       severity: {warning: "hy_oas_chg5d > 25 and spy_ret_1w < -3", critical: "hy_oas_chg5d > 60 and spy_ret_1w < -6"}
       why: Joint credit and equity weakness is more consistent with risk-off than with sector rotation.
       confirm: [vix, nfci, ig_oas_chg20d]
       next: Watch whether stress spreads to IG and funding markets.
     - id: oil_shock
-      title: Oil price shock
+      title: Oil price shock (Brent, 5 trading days)
       when: "brent_chg5d > 10 or brent_chg5d < -10"
       severity: {warning: "brent_chg5d > 10 or brent_chg5d < -10", critical: "brent_chg5d > 20"}
       why: Large oil moves feed headline inflation and real incomes; persistence matters more than the move itself.

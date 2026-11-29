@@ -92,7 +92,9 @@ def narrative_sections(payload: dict, narrator: Narrator) -> dict[str, str]:
         "scenario_net_evidence": {s["title"]: {"now": s["now"]["balance"], "then": s[tag]["balance"],
                                                "supporting_now": s["now"]["supporting"],
                                                "supporting_then": s[tag]["supporting"]} for s in ch["scenarios"].values()},
-        "alerts": [a["title"] for a in payload["alerts"]],
+        "alerts": [{"title": a["title"], "triggered_by": {payload["indicators"][k]["label"]: payload["indicators"][k]["display"]
+                                                          for k in a["triggered_by"] if k in payload["indicators"]}}
+                   for a in payload["alerts"]],
         "new_releases_this_week": ch["new_releases_this_week"] if tag == "1w" else [],
     }
     return {
