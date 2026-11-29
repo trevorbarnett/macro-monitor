@@ -1,6 +1,6 @@
 # Macro Regime & AI Economic Monitor — Weekly Report
 
-**Week ending 2026-11-27** · generated 2026-11-27T18:44:01+00:00 · narrative: template (deterministic) · compared with report of 2026-11-20
+**Week ending 2026-11-27** · generated 2026-11-29T17:46:33+00:00 · narrative: template (deterministic)
 
 > **ILLUSTRATIVE DATA — NOT REAL MARKET OBSERVATIONS.** This report was generated from the deterministic synthetic dataset to demonstrate the format and logic. No figure in it describes actual markets.
 
@@ -17,13 +17,31 @@ Labels used below: **[Fact]** observed data · **[Signal]** calculated from rule
 - ALERT (warning): 10-year Treasury yield jumped
 - ALERT (warning): Yields rising while the dollar weakens
 - AI monetization deteriorating over 20 trading days
-- Corporate credit health score +0 -> -1
+- Corporate credit health deteriorating over 20 trading days
 - Sovereign debt stability deteriorating over 20 trading days
 - Inflation and energy stability deteriorating over 20 trading days
-- Scenario A (Successful AI monetization): +0 / -1 evidence items
-- Scenario B (AI infrastructure investment bust): +2 / -0 evidence items
-- Scenario C (Credit crisis and deleveraging): +1 / -1 evidence items
-- Scenario D (Monetary debasement): +2 / -0 evidence items
+
+### Week over week (vs 2026-11-20) [Interpretation]
+
+**Largest moves this week relative to their normal weekly range:** HY OAS +62 bp to 405 bp (+6.6σ vs its usual weekly change); IG OAS +11 bp to 93 bp (+5.1σ vs its usual weekly change); VIX +7.29 to 25.03 (+3.6σ vs its usual weekly change); 10Y breakeven +10 bp to 2.51% (+3.2σ vs its usual weekly change); 10Y yield +31 bp to 4.85% (+3.1σ vs its usual weekly change); BBB OAS +9 bp to 121 bp (+3.1σ vs its usual weekly change).
+
+**Equities, 1 week:** Semiconductors -5.5%; Physical infrastructure +2.3%; Hyperscalers -2.5%; Enterprise software -1.1%; SPY -2.4%; RSP -2.8%; EFA +0.6%; EEM +3.4%.
+
+**Scores vs a week ago:** Corporate credit health +0 → -1.
+
+**Scenario evidence vs a week ago:** Successful AI monetization net evidence +3 → +2; AI infrastructure investment bust net evidence +1 → +3; Credit crisis and deleveraging net evidence -2 → +0; Monetary debasement net evidence +0 → +2.
+
+### Year over year (vs 2025-11-27) [Interpretation]
+
+**Largest changes over the past year relative to typical annual changes:** Federal interest / receipts +0.45 pp to 20.10% (+4.0σ vs its usual annual change); VIX +12.80 to 25.03 (+3.9σ vs its usual annual change); HY OAS +86 bp to 405 bp (+3.3σ vs its usual annual change); Federal debt % GDP +1.56 pp to 122.79% (+2.8σ vs its usual annual change); 10Y yield +73 bp to 4.85% (+2.6σ vs its usual annual change); 10Y-3M slope +73 bp to 0.97% (+2.5σ vs its usual annual change); 30Y yield +54 bp to 5.32% (+2.2σ vs its usual annual change); Tracked universe above 50d MA -38.89 pp to 16.67% (-2.1σ vs its usual annual change).
+
+**Equities, 12 months:** Semiconductors +13.4%; Physical infrastructure +93.4%; Hyperscalers -11.4%; Enterprise software +28.3%; SPY +12.6%; RSP +7.5%; EFA +12.4%; EEM -13.4%.
+
+**Scores vs a year ago:** Corporate credit health +1 → -1; Sovereign debt stability +0 → -1.
+
+**Scenario evidence vs a year ago:** Successful AI monetization net evidence +1 → +2; AI infrastructure investment bust net evidence +1 → +3; Credit crisis and deleveraging net evidence -2 → +0; Monetary debasement net evidence +0 → +2; Fiscal stabilization net evidence +0 → -2.
+
+### Overall
 
 **Direction [Interpretation]:** On balance the environment is **deteriorating**: 0 factor(s) improving and 4 deteriorating over 20 trading days. Critical warnings are active regardless of the overall balance.
 
@@ -35,16 +53,87 @@ Labels used below: **[Fact]** observed data · **[Signal]** calculated from rule
 
 ## 2. Macro regime scorecard [Signal]
 
-| Factor | Score | Prior | Direction (20d) | Confidence | Freshness | Method |
-|---|:---:|:---:|---|---|---|---|
-| AI monetization | -1 Deteriorating | -1 | deteriorating | low | fresh | 2 heuristic / 0 pctile / 0 calibrated |
-| AI financing sustainability | — Insufficient data | — | n/a | low | no data | 0 heuristic / 0 pctile / 0 calibrated |
-| Corporate credit health | -1 Deteriorating | +0 | deteriorating | medium | fresh | 4 heuristic / 1 pctile / 0 calibrated |
-| Sovereign debt stability | -1 Deteriorating | -1 | deteriorating | medium | fresh | 5 heuristic / 0 pctile / 0 calibrated |
-| Inflation and energy stability | +0 Neutral / mixed | +0 | deteriorating | medium | fresh | 4 heuristic / 0 pctile / 0 calibrated |
-| Realized productivity | +0 Neutral / mixed | +0 | stable | medium | fresh | 3 heuristic / 0 pctile / 0 calibrated |
+| Factor | Score | 1w ago | 1y ago | Direction (20d) | Confidence | Freshness | Method |
+|---|:---:|:---:|:---:|---|---|---|---|
+| AI monetization | -1 Deteriorating | -1 | -1 | deteriorating | low | fresh | 2 heuristic / 0 pctile / 0 calibrated |
+| AI financing sustainability | — Insufficient data | — | — | n/a | low | no data | 0 heuristic / 0 pctile / 0 calibrated |
+| Corporate credit health | -1 Deteriorating | +0 | +1 | deteriorating | medium | fresh | 4 heuristic / 1 pctile / 0 calibrated |
+| Sovereign debt stability | -1 Deteriorating | -1 | +0 | deteriorating | medium | fresh | 5 heuristic / 0 pctile / 0 calibrated |
+| Inflation and energy stability | +0 Neutral / mixed | +0 | +0 | deteriorating | medium | fresh | 4 heuristic / 0 pctile / 0 calibrated |
+| Realized productivity | +0 Neutral / mixed | +0 | +0 | stable | medium | fresh | 3 heuristic / 0 pctile / 0 calibrated |
 
-Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving · +2 strong. "Prior" is the previous stored report's score. Factor scores are the rounded mean of component scores; critical components are surfaced separately and never averaged away.
+Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving · +2 strong. "1w ago" and "1y ago" re-apply today's rules to the data available on those dates. Factor scores are the rounded mean of component scores; critical components are surfaced separately and never averaged away.
+
+### Changes: now vs 1 week and 1 year ago [Fact]
+
+Δ in bp for rates and spreads, pp for growth/inflation rates and ratios, % for prices. **Bold** = change larger than 2 standard deviations of that indicator's usual change over the same horizon. "no new data" = not re-released since.
+
+**Credit & volatility**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| HY OAS | 405 bp | 343 bp | **+62 bp** | 320 bp | **+86 bp** |
+| IG OAS | 93 bp | 82 bp | **+11 bp** | 84 bp | +9 bp |
+| BBB OAS | 121 bp | 113 bp | **+9 bp** | 107 bp | +15 bp |
+| VIX | 25.03 | 17.74 | **+7.29** | 12.23 | **+12.80** |
+| Chicago Fed NFCI | -0.35 | -0.38 | +0.03 | -0.36 | +0.01 |
+
+**Rates & Fed**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| 3M yield | 3.88% | 3.88% | +1 bp | 3.89% | -1 bp |
+| 2Y yield | 3.89% | 3.73% | **+16 bp** | 3.55% | +34 bp |
+| 10Y yield | 4.85% | 4.55% | **+31 bp** | 4.13% | **+73 bp** |
+| 30Y yield | 5.32% | 5.12% | **+19 bp** | 4.78% | **+54 bp** |
+| 10Y real yield | 1.98% | 1.91% | +7 bp | 1.78% | +20 bp |
+| 10Y-2Y slope | 0.96% | 0.81% | +15 bp | 0.58% | +38 bp |
+| 10Y-3M slope | 0.97% | 0.67% | **+30 bp** | 0.24% | **+73 bp** |
+| 10Y term premium (KW) | 0.94% | 0.92% | +2 bp | 0.80% | +14 bp |
+| Effective fed funds | 3.88% | 3.88% | -0 bp | 3.88% | +0 bp |
+
+**Dollar, gold & energy**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| Broad dollar index | 116.32 | 118.33 | **-2.01** | 120.78 | -4.46 |
+| Dollar ETF (UUP) | $49.42 | $50.08 | -1.3% | $45.36 | +9.0% |
+| Gold (GLD) | $380.31 | $360.72 | **+5.4%** | $416.38 | -8.7% |
+| Brent | $79.78 | $77.57 | +2.9% | $66.59 | **+19.8%** |
+| WTI | $76.28 | $74.07 | +3.0% | $63.09 | **+20.9%** |
+| Henry Hub gas | $3.56 | $3.38 | +5.4% | $3.96 | -10.1% |
+
+**Inflation**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| 10Y breakeven | 2.51% | 2.41% | **+10 bp** | 2.43% | +8 bp |
+| 5y5y forward inflation | 2.47% | 2.41% | +6 bp | 2.51% | -4 bp |
+| CPI y/y | +3.1% | +3.1% | no new data | +2.5% | +0.61 pp |
+| Core CPI y/y | +3.1% | +3.1% | no new data | +3.0% | +0.12 pp |
+| Core PCE y/y | +3.2% | +3.2% | no new data | +2.5% | +0.77 pp |
+| Avg hourly earnings y/y | +3.4% | +3.4% | no new data | +4.4% | -0.92 pp |
+
+**Growth, productivity & fiscal**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| Real GDP y/y | +1.1% | +1.1% | no new data | +1.2% | -0.12 pp |
+| Labor productivity y/y | +2.6% | +2.6% | no new data | +2.2% | +0.43 pp |
+| Unit labor costs y/y | +1.7% | +1.7% | no new data | +3.6% | -1.86 pp |
+| IP-products investment y/y (nominal) | +6.1% | +6.1% | no new data | +5.9% | +0.21 pp |
+| Federal debt % GDP | 122.79% | 122.79% | no new data | 121.23% | **+1.56 pp** |
+| Federal interest / receipts | 20.10% | 20.10% | no new data | 19.65% | **+0.45 pp** |
+| Federal surplus (+) / deficit (-), trailing 12m | -$2,358bn | -$2,358bn | no new data | -$2,409bn | +51.40 |
+
+**Equities**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+| S&P 500 (SPY) | $1,297.46 | $1,328.92 | -2.4% | $1,152.36 | +12.6% |
+| Tracked universe above 50d MA | 16.67% | 27.78% | -11.11 pp | 55.56% | **-38.89 pp** |
+| RSP minus SPY, 3m | -12.5% | -13.2% | +0.74 pp | -16.7% | +4.21 pp |
+| Software minus semis, 3m | +10.7% | +9.2% | +1.48 pp | -1.3% | +11.98 pp |
 
 **AI monetization** — Software minus semis, 3m +10.7% (+1); Hyperscalers vs SPY, 3m -21.4% (-2). *Phase 1 uses market-implied proxies only. Company fundamentals arrive in Phase 2.*
 
@@ -187,19 +276,17 @@ Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving �
 
 No probabilities are assigned; scenarios can co-occur or follow one another.
 
-| Scenario | For | Against | Net | Prior net | Data |
-|---|:---:|:---:|:---:|:---:|---|
-| Successful AI monetization | 3 | 1 | +2 | +3 | good (8/8 rules evaluable) |
-| AI infrastructure investment bust | 3 | 0 | +3 | +1 | good (5/5 rules evaluable) |
-| Credit crisis and deleveraging | 1 | 1 | +0 | -2 | good (9/9 rules evaluable) |
-| Monetary debasement | 2 | 0 | +2 | +0 | good (8/8 rules evaluable) |
-| Fiscal stabilization | 0 | 2 | -2 | -2 | good (6/6 rules evaluable) |
+| Scenario | For | Against | Net | 1w ago | 1y ago | Data |
+|---|:---:|:---:|:---:|:---:|:---:|---|
+| Successful AI monetization | 3 | 1 | +2 | +3 | +1 | good (8/8 rules evaluable) |
+| AI infrastructure investment bust | 3 | 0 | +3 | +1 | +1 | good (5/5 rules evaluable) |
+| Credit crisis and deleveraging | 1 | 1 | +0 | -2 | -2 | good (9/9 rules evaluable) |
+| Monetary debasement | 2 | 0 | +2 | +0 | +0 | good (8/8 rules evaluable) |
+| Fiscal stabilization | 0 | 2 | -2 | -2 | +0 | good (6/6 rules evaluable) |
 
 **Successful AI monetization**
 - Supporting: Software outperforming semis (value accruing to applications); Labor productivity growth above 2% y/y; Strong business investment in software/IP
 - Contradicting: Hyperscalers underperforming the market
-
-- No longer present: Credit markets stable
 
 - Would invalidate: Software revenue growth decelerates while capex keeps rising and productivity stays below trend for 4+ quarters.
 - Leading indicators: AI revenue disclosures, RPO growth, software margins, productivity revisions · Catalysts: Hyperscaler earnings, BLS productivity release, enterprise AI surveys
@@ -207,24 +294,18 @@ No probabilities are assigned; scenarios can co-occur or follow one another.
 **AI infrastructure investment bust**
 - Supporting: Semis selling off while software holds up; Physical infrastructure underperforming; Strong rotation from semis into software
 
-- New since last report: Semis selling off while software holds up; Strong rotation from semis into software
-
 - Would invalidate: Capex guidance continues to rise and is funded from operating cash flow.
 - Leading indicators: Capex guidance, GPU pricing / rental rates, data-center lease cancellations · Catalysts: NVDA and hyperscaler guidance, TSMC monthly sales
 
 **Credit crisis and deleveraging**
 - Supporting: HY spreads widening fast
 - Contradicting: Financial conditions loose
-- New since last report: HY spreads widening fast
-- No longer present: (against) HY spreads benign
 
 - Would invalidate: Spreads stay benign through a growth slowdown and refinancing proceeds at stable cost.
 - Leading indicators: HY/BBB spreads, issuance windows, default rates, SLOOS · Catalysts: Large refinancing calendars, rating downgrades, bank earnings
 
 **Monetary debasement**
 - Supporting: Rising yields, weaker dollar, rising gold; Gold rising strongly
-
-- New since last report: Gold rising strongly; Rising yields, weaker dollar, rising gold
 
 - Would invalidate: Real yields stay positive and inflation expectations stay anchored while deficits persist.
 - Leading indicators: Real yields, 5y5y, gold vs real-yield divergence, Fed balance sheet, foreign Treasury holdings · Catalysts: FOMC, QT changes, Treasury refunding, TIC data

@@ -4,6 +4,20 @@
 # `method` labels each component honestly (see indicators.yaml header).
 
 history_start: "2015-01-01"
+
+narrative:
+  provider: anthropic          # falls back to the deterministic template if ANTHROPIC_API_KEY is unset
+  model: claude-sonnet-5-5
+
+# Week-over-week / year-over-year change view. Changes are computed from each indicator's
+# own history; "z" scores a change against the usual size of changes over that horizon.
+change_view:
+  Credit & volatility: [hy_oas, ig_oas, bbb_oas, vix, nfci]
+  Rates & Fed: [ust_3m, ust_2y, ust_10y, ust_30y, real_10y, curve_10y2y, curve_10y3m, term_prem_10y, fed_funds]
+  Dollar, gold & energy: [dollar_broad, dollar_etf, gold, brent, wti, natgas]
+  Inflation: [breakeven_10y, fwd_5y5y, cpi_yoy, core_cpi_yoy, core_pce_yoy, wages_yoy]
+  Growth, productivity & fiscal: [real_gdp_yoy, productivity_yoy, ulc_yoy, ip_invest_yoy, debt_gdp, interest_to_receipts, deficit_12m]
+  Equities: [spy, breadth_50d, ew_vs_cw_3m, sw_vs_semis_3m]
 direction_lookback_days: 20     # trading days used to judge direction of change
 
 regimes:

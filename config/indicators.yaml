@@ -40,6 +40,9 @@ indicators:
   term_prem_chg60d: {input: fred:THREEFYTP10, transform: diff, window: 60, unit: pct, label: Term premium 60d change}
   fed_funds:       {input: fred:DFF, transform: level, unit: pct, label: Effective fed funds}
   fed_assets_chg13w: {input: fred:WALCL, transform: pct_change, window: 13, unit: pct, label: Fed balance sheet 13w change}
+  dollar_broad:    {input: fred:DTWEXBGS, transform: level, unit: index, label: Broad dollar index}
+  dollar_etf:      {input: px:UUP, transform: level, unit: usd, label: Dollar ETF (UUP)}
+  gold:            {input: px:GLD, transform: level, unit: usd, label: Gold (GLD)}
   dollar_broad_chg20d: {input: fred:DTWEXBGS, transform: pct_change, window: 20, unit: pct, label: Broad dollar 20d change}
   dollar_etf_chg20d:   {input: px:UUP, transform: pct_change, window: 20, unit: pct, label: UUP 20d change}
   gold_chg20d:     {input: px:GLD, transform: pct_change, window: 20, unit: pct, label: Gold (GLD) 20d change}
@@ -64,6 +67,7 @@ indicators:
   brent_chg60d:    {input: fred:DCOILBRENTEU, transform: pct_change, window: 60, unit: pct, label: Brent 60d change}
   brent_chg5d:     {input: fred:DCOILBRENTEU, transform: pct_change, window: 5, unit: pct, label: Brent 5d change}
   wti:             {input: fred:DCOILWTICO, transform: level, unit: usd, label: WTI}
+  natgas:          {input: fred:DHHNGSP, transform: level, unit: usd, label: Henry Hub gas}
   natgas_chg20d:   {input: fred:DHHNGSP, transform: pct_change, window: 20, unit: pct, label: Henry Hub 20d change}
 
   # ---------- Productivity & growth ----------
@@ -74,6 +78,7 @@ indicators:
   ip_invest_yoy:   {input: fred:Y001RC1Q027SBEA, transform: yoy, window: 4, unit: pct, label: IP-products investment y/y (nominal)}
 
   # ---------- Equity rotation ----------
+  spy:             {input: px:SPY, transform: level, unit: usd, label: S&P 500 (SPY)}
   spy_ret_1w:      {input: px:SPY, transform: pct_change, window: 5, unit: pct, label: SPY 1w}
   spy_ret_1m:      {input: px:SPY, transform: pct_change, window: 21, unit: pct, label: SPY 1m}
   spy_drawdown:    {input: px:SPY, transform: drawdown, window: 252, unit: pct, label: SPY drawdown from 52w high}

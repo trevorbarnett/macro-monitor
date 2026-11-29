@@ -26,6 +26,16 @@ Labels used below: **[Fact]** observed data · **[Signal]** calculated from rule
 - {{ c }}
 {%- endfor %}
 
+### Week over week (vs {{ p.changes.week_ago }}) [Interpretation]
+
+{{ narrative.wow }}
+
+### Year over year (vs {{ p.changes.year_ago }}) [Interpretation]
+
+{{ narrative.yoy }}
+
+### Overall
+
 **Direction [Interpretation]:** {{ narrative.direction }}
 
 **Most important development [Interpretation]:** {{ narrative.top }}
@@ -37,13 +47,27 @@ Labels used below: **[Fact]** observed data · **[Signal]** calculated from rule
 
 ## 2. Macro regime scorecard [Signal]
 
-| Factor | Score | Prior | Direction (20d) | Confidence | Freshness | Method |
-|---|:---:|:---:|---|---|---|---|
+| Factor | Score | 1w ago | 1y ago | Direction (20d) | Confidence | Freshness | Method |
+|---|:---:|:---:|:---:|---|---|---|---|
 {% for k, f in p.factors.items() -%}
-| {{ f.label }} | {{ "%+d"|format(f.score) if f.score is not none else "—" }} {{ f.score_label }} | {{ "%+d"|format(f.previous_report_score) if f.previous_report_score is not none else "—" }} | {{ f.direction }} | {{ f.confidence }} | {{ f.freshness }} | {{ f.methods.heuristic }} heuristic / {{ f.methods.percentile }} pctile / {{ f.methods.calibrated }} calibrated |
+| {{ f.label }} | {{ "%+d"|format(f.score) if f.score is not none else "—" }} {{ f.score_label }} {%- set t = p.changes.factors[k] %} | {{ "%+d"|format(t["1w"].score) if t["1w"].score is not none else "—" }} | {{ "%+d"|format(t["1y"].score) if t["1y"].score is not none else "—" }} | {{ f.direction }} | {{ f.confidence }} | {{ f.freshness }} | {{ f.methods.heuristic }} heuristic / {{ f.methods.percentile }} pctile / {{ f.methods.calibrated }} calibrated |
 {% endfor %}
-Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving · +2 strong. "Prior" is the previous stored report's score. Factor scores are the rounded mean of component scores; critical components are surfaced separately and never averaged away.
+Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving · +2 strong. "1w ago" and "1y ago" re-apply today's rules to the data available on those dates. Factor scores are the rounded mean of component scores; critical components are surfaced separately and never averaged away.
 
+### Changes: now vs 1 week and 1 year ago [Fact]
+
+Δ in bp for rates and spreads, pp for growth/inflation rates and ratios, % for prices. **Bold** = change larger than 2 standard deviations of that indicator's usual change over the same horizon. "no new data" = not re-released since.
+
+{% for grp in p.changes.groups -%}
+{%- set rows = p.changes.indicators | selectattr("group", "equalto", grp) | list %}
+**{{ grp }}**
+
+| Indicator | Now | 1w ago | Δ 1w | 1y ago | Δ 1y |
+|---|---:|---:|---:|---:|---:|
+{% for r in rows -%}
+| {{ r.label }} ⟦spark:{{ r.id }}⟧ | {{ r.now_display }} | {{ r["1w"].display }} | {{ ("**" ~ r["1w"].delta_display ~ "**") if r["1w"].z is not none and r["1w"].z|abs >= 2 and not r["1w"].no_new_data else r["1w"].delta_display }} | {{ r["1y"].display }} | {{ ("**" ~ r["1y"].delta_display ~ "**") if r["1y"].z is not none and r["1y"].z|abs >= 2 else r["1y"].delta_display }} |
+{% endfor %}
+{% endfor %}
 {% for k, f in p.factors.items() -%}
 **{{ f.label }}** — {{ factor_text[k] }}{% if f.note %} *{{ f.note }}*{% endif %}
 
@@ -103,10 +127,10 @@ Scale: −2 material stress · −1 deteriorating · 0 neutral · +1 improving �
 
 No probabilities are assigned; scenarios can co-occur or follow one another.
 
-| Scenario | For | Against | Net | Prior net | Data |
-|---|:---:|:---:|:---:|:---:|---|
+| Scenario | For | Against | Net | 1w ago | 1y ago | Data |
+|---|:---:|:---:|:---:|:---:|:---:|---|
 {% for k, s in p.scenarios.items() -%}
-| {{ s.title }} | {{ s.supporting|length }} | {{ s.contradicting|length }} | {{ "%+d"|format(s.balance) }} | {{ "%+d"|format(s.prior_balance) if s.prior_balance is not none else "—" }} | {{ s.data_quality }} |
+| {{ s.title }} | {{ s.supporting|length }} | {{ s.contradicting|length }} | {{ "%+d"|format(s.balance) }} | {{ "%+d"|format(p.changes.scenarios[k]["1w"].balance) }} | {{ "%+d"|format(p.changes.scenarios[k]["1y"].balance) }} | {{ s.data_quality }} |
 {% endfor %}
 {% for k, s in p.scenarios.items() %}
 **{{ s.title }}**

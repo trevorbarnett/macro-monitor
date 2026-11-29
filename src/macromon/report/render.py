@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ..indicators.engine import IndicatorResult, Panel
 from ..narrative.base import Narrator
+from .changes import template_wow, template_yoy
 
 TPL = Path(__file__).parent / "templates"
 SPARK = re.compile(r"\s?⟦spark:([a-z0-9_]+)⟧")
@@ -79,7 +80,26 @@ def narrative_sections(payload: dict, narrator: Narrator) -> dict[str, str]:
     if es["critical_warnings"]:
         direction += " Critical warnings are active regardless of the overall balance."
     sub = {k: payload[k] for k in ("factors", "alerts", "scenarios", "credit", "ydg", "rates_text")}
+    ch = payload["changes"]
+    slim = lambda tag: {
+        "horizon": "one week" if tag == "1w" else "one year", "as_of": ch["as_of"],
+        "compared_with": ch["week_ago"] if tag == "1w" else ch["year_ago"],
+        "indicators": [{"label": r["label"], "group": r["group"], "now": r["now_display"],
+                        "then": r[tag]["display"], "change": r[tag]["delta_display"], "z": r[tag]["z"]}
+                       for r in ch["indicators"]],
+        "equity_returns_pct": {b["label"]: b[tag] for b in ch["baskets"]},
+        "factor_scores": {f["label"]: {"now": f["now"]["score"], "then": f[tag]["score"]} for f in ch["factors"].values()},
+        "scenario_net_evidence": {s["title"]: {"now": s["now"]["balance"], "then": s[tag]["balance"],
+                                               "supporting_now": s["now"]["supporting"],
+                                               "supporting_then": s[tag]["supporting"]} for s in ch["scenarios"].values()},
+        "alerts": [a["title"] for a in payload["alerts"]],
+        "new_releases_this_week": ch["new_releases_this_week"] if tag == "1w" else [],
+    }
     return {
+        "wow": narrator.write("week_over_week: explain how conditions changed over the past week and what drove it",
+                              slim("1w"), template_wow(ch), 260),
+        "yoy": narrator.write("year_over_year: explain how the macro and AI-economy regime has shifted over the past year",
+                              slim("1y"), template_yoy(ch), 300),
         "direction": narrator.write("direction", {"executive_summary": es, "factors": payload["factors"]}, direction, 80),
         "top": narrator.write("most_important", {"executive_summary": es, "alerts": payload["alerts"]}, es["most_important"], 80),
         "credit": narrator.write("credit", {"credit": payload["credit"], "indicators": {k: v for k, v in payload["indicators"].items() if "oas" in k or k in ("nfci", "vix")}}, "", 120),

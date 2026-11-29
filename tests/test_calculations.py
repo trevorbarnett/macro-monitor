@@ -89,3 +89,24 @@ def test_config_loads_and_cross_validates():
     cfg = load_config()
     assert "corporate_credit" in cfg.settings.factors
     assert cfg.universe.baskets["model_providers"].members == []
+
+
+def test_change_view_units_and_zscores():
+    import datetime as dt
+    from macromon.indicators.engine import IndicatorResult
+    from macromon.report.changes import change_mode, indicator_changes
+    cfg = load_config()
+    idx = pd.bdate_range("2024-01-01", "2026-11-27")
+    rng = np.random.default_rng(0)
+    mk = lambda k, unit, vals: IndicatorResult(k, k, unit, float(vals[-1]), idx[-1].date(), 0, False, [], "level",
+                                                pd.Series(vals, index=idx))
+    hy = 300 + np.cumsum(rng.normal(0, 3, len(idx)))
+    ten = 4 + np.cumsum(rng.normal(0, 0.03, len(idx)))
+    ind = {k: mk(k, "x", np.ones(len(idx))) for k in cfg.indicators}
+    ind["hy_oas"], ind["ust_10y"] = mk("hy_oas", "bps", hy), mk("ust_10y", "pct", ten)
+    assert change_mode(cfg, ind["hy_oas"]) == "bp_native" and change_mode(cfg, ind["ust_10y"]) == "bp"
+    rows = {r["id"]: r for r in indicator_changes(cfg, ind, dt.date(2026, 11, 27))}
+    wk = pd.Timestamp("2026-11-20")
+    assert rows["hy_oas"]["1w"]["delta"] == pytest.approx(hy[-1] - hy[idx <= wk][-1], abs=1e-3)
+    assert rows["ust_10y"]["1w"]["delta"] == pytest.approx((ten[-1] - ten[idx <= wk][-1]) * 100, abs=1e-3)
+    assert rows["hy_oas"]["1w"]["z"] is not None

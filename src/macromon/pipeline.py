@@ -16,6 +16,7 @@ from .delivery import email
 from .indicators.engine import compute_all, load_panel
 from .narrative.base import get_narrator
 from .report.build import build_payload
+from .report.changes import build_changes
 from .report.render import basket_table, render_daily, render_weekly
 from .scenarios.engine import assess
 from .signals.alerts import evaluate_alerts
@@ -141,9 +142,11 @@ def run_weekly(as_of: dt.date, demo: bool = False, do_ingest: bool = True, deliv
     panel, ind, previous, factors, values, labels = compute(cfg, paths, as_of)
     alerts, unevaluable = evaluate_alerts(cfg, values, labels, as_of, state_path=None)
     scen = assess(cfg, values, previous)
+    changes = build_changes(cfg, ind, panel, scen)
     payload = build_payload(cfg, as_of, ind, factors, alerts, unevaluable, scen,
                             _watchlist(cfg, paths, as_of, demo), _sources(cfg, paths.store, panel),
                             errors, panel.synthetic, panel.price_source, previous)
+    payload["changes"] = changes
     md, html = render_weekly(payload, basket_table(cfg, panel), ind, get_narrator(cfg.settings.narrative))
     out = paths.reports / "weekly"
     out.mkdir(parents=True, exist_ok=True)

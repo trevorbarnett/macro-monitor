@@ -131,6 +131,7 @@ class Settings(BaseModel):
     alerts: AlertsConfig
     daily_digest: dict[str, Any]
     narrative: dict[str, Any] = Field(default_factory=lambda: {"provider": "template"})
+    change_view: dict[str, list[str]] = Field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- scenarios
@@ -162,6 +163,10 @@ class AppConfig(BaseModel):
             for c in f.components:
                 if c.indicator not in ind:
                     raise ValueError(f"factor component references unknown indicator {c.indicator}")
+        for grp, ids in self.settings.change_view.items():
+            for i in ids:
+                if i not in ind:
+                    raise ValueError(f"change_view group {grp!r} references unknown indicator {i}")
         for k, d in self.indicators.items():
             if d.source == "fred" and d.ref not in self.series.fred:
                 raise ValueError(f"indicator {k} uses FRED series {d.ref} not listed in series.yaml")

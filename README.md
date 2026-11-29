@@ -35,6 +35,10 @@ macromon score-history --start 2023-01-01   # month-end factor scores for backte
 | `config/*.yaml` | Universe, series, indicators, score bands, alert rules, scenarios |
 | `.github/workflows/monitor.yml` | Weekly report Fridays 23:00 UTC (daily alert checks optional); reports committed to `reports/live/` |
 
+## Week-over-week and year-over-year view
+
+Every weekly report compares now with one week and one year earlier: each indicator's value then and the change (bp for rates and spreads, pp for growth/inflation rates, % for prices), with a z-score against that indicator's usual change over the same horizon, so routine noise is separated from unusual moves. Factor scores and scenario evidence are re-evaluated on the past dates with today's rules. The executive summary has a week-over-week and a year-over-year commentary. With `ANTHROPIC_API_KEY` set it is written by Claude from these computed changes only; any draft containing a figure not in the data is rejected and the deterministic summary is shown instead, marked as such. Configure the indicator list under `change_view` in `settings.yaml`.
+
 ## Changing things
 
 - **Add a basket member:** `config/universe.yaml`, with a `start` date. To remove one, set `end` rather than deleting it, so history stays point-in-time.
