@@ -93,3 +93,14 @@ def test_append_changes_only_stores_new_or_revised(tmp_path):
     assert st.append_changes("observations", mk([1.0, 2.0], dt.datetime(2026, 2, 1)), "b1", ["value"]) == 2
     assert st.append_changes("observations", mk([1.0, 2.5, 3.0], dt.datetime(2026, 2, 2)), "b2", ["value"]) == 2
     assert list(st.latest("observations")["value"]) == [1.0, 2.5, 3.0]
+
+
+def test_partial_email_config_fails_loudly(monkeypatch):
+    from macromon.delivery import email
+    for k in email.REQUIRED:
+        monkeypatch.delenv(k, raising=False)
+    assert email.send("s", "<p>x</p>", "x") is False
+    for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"):
+        monkeypatch.setenv(k, "x")
+    with pytest.raises(RuntimeError, match="REPORT_EMAIL_TO"):
+        email.send("s", "<p>x</p>", "x")

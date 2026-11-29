@@ -61,6 +61,7 @@ jobs:
           key: store-${{ github.run_id }}
 
       - name: Commit reports
+        if: always()   # keep the report even if email delivery failed
         run: |
           git config user.name "macro-monitor-bot"
           git config user.email "macro-monitor-bot@users.noreply.github.com"
