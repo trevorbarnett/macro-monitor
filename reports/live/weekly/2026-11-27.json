@@ -1,0 +1,1878 @@
+{
+  "as_of": "2026-11-27",
+  "generated_at": "2026-11-29T17:21:09+00:00",
+  "synthetic": false,
+  "price_source": "yahoo",
+  "previous_report": null,
+  "executive_summary": {
+    "changed": [
+      "ALERT (warning): Semiconductor and software baskets both fell sharply",
+      "AI monetization deteriorating over 20 trading days",
+      "Corporate credit health deteriorating over 20 trading days",
+      "Inflation and energy stability improving over 20 trading days"
+    ],
+    "overall": "deteriorating",
+    "improving": 1,
+    "deteriorating": 2,
+    "most_important": "Semiconductor and software baskets both fell sharply: A joint decline points to AI-wide de-rating rather than rotation between layers.",
+    "critical_warnings": [],
+    "next_week": [
+      "2026-12-04: Employment Situation",
+      "2026-12-08: Productivity and Costs",
+      "2026-12-10: Consumer Price Index",
+      "2026-12-10: Monthly Treasury Statement"
+    ]
+  },
+  "factors": {
+    "ai_monetization": {
+      "key": "ai_monetization",
+      "label": "AI monetization",
+      "score": 0,
+      "raw": 0.0,
+      "prior_raw": 0.5,
+      "previous_report_score": null,
+      "direction": "deteriorating",
+      "freshness": "fresh",
+      "confidence": "low",
+      "methods": {
+        "heuristic": 2,
+        "percentile": 0,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": "Phase 1 uses market-implied proxies only. Company fundamentals arrive in Phase 2.",
+      "components": [
+        {
+          "indicator": "sw_vs_semis_3m",
+          "label": "Software minus semis, 3m",
+          "value": -1.873134113680642,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": 2,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-27"
+        },
+        {
+          "indicator": "hyper_vs_spy_3m",
+          "label": "Hyperscalers vs SPY, 3m",
+          "value": -4.505325622699441,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": -1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-27"
+        }
+      ],
+      "score_label": "Neutral / mixed"
+    },
+    "ai_financing": {
+      "key": "ai_financing",
+      "label": "AI financing sustainability",
+      "score": null,
+      "raw": null,
+      "prior_raw": null,
+      "previous_report_score": null,
+      "direction": "n/a",
+      "freshness": "no data",
+      "confidence": "low",
+      "methods": {
+        "heuristic": 0,
+        "percentile": 0,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": "Requires hyperscaler capex / operating cash flow from SEC filings (Phase 2).",
+      "components": [],
+      "score_label": "Insufficient data"
+    },
+    "corporate_credit": {
+      "key": "corporate_credit",
+      "label": "Corporate credit health",
+      "score": -1,
+      "raw": -0.6,
+      "prior_raw": 0.0,
+      "previous_report_score": null,
+      "direction": "deteriorating",
+      "freshness": "fresh",
+      "confidence": "medium",
+      "methods": {
+        "heuristic": 4,
+        "percentile": 1,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": null,
+      "components": [
+        {
+          "indicator": "hy_oas",
+          "label": "HY OAS",
+          "value": 377.0,
+          "unit": "bps",
+          "score": 0,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": true,
+          "stale": false,
+          "obs_date": "2026-11-26"
+        },
+        {
+          "indicator": "hy_oas_chg20d",
+          "label": "HY OAS 20d change",
+          "value": 51.0,
+          "unit": "bps",
+          "score": -1,
+          "prior_score": -1,
+          "method": "heuristic",
+          "critical": true,
+          "stale": false,
+          "obs_date": "2026-11-26"
+        },
+        {
+          "indicator": "bbb_oas_pct3y",
+          "label": "BBB OAS 3y percentile",
+          "value": 93.51851851851852,
+          "unit": "pctile",
+          "score": -2,
+          "prior_score": -1,
+          "method": "percentile",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-26"
+        },
+        {
+          "indicator": "nfci",
+          "label": "Chicago Fed NFCI",
+          "value": -0.444,
+          "unit": "index",
+          "score": 1,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-20"
+        },
+        {
+          "indicator": "vix",
+          "label": "VIX",
+          "value": 26.8,
+          "unit": "index",
+          "score": -1,
+          "prior_score": 0,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-26"
+        }
+      ],
+      "score_label": "Deteriorating"
+    },
+    "sovereign_stability": {
+      "key": "sovereign_stability",
+      "label": "Sovereign debt stability",
+      "score": -1,
+      "raw": -0.6,
+      "prior_raw": -0.4,
+      "previous_report_score": null,
+      "direction": "stable",
+      "freshness": "fresh",
+      "confidence": "medium",
+      "methods": {
+        "heuristic": 5,
+        "percentile": 0,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": null,
+      "components": [
+        {
+          "indicator": "term_prem_chg60d",
+          "label": "Term premium 60d change",
+          "value": 0.05410000000000004,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": 0,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-20"
+        },
+        {
+          "indicator": "ust_30y_chg20d",
+          "label": "30Y 20d change",
+          "value": -0.05999999999999961,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": true,
+          "stale": false,
+          "obs_date": "2026-11-25"
+        },
+        {
+          "indicator": "ydg_regime",
+          "label": "Yield-dollar-gold regime",
+          "value": "mixed",
+          "unit": "code",
+          "score": 0,
+          "prior_score": 0,
+          "method": "heuristic",
+          "critical": true,
+          "stale": false,
+          "obs_date": "2026-11-27"
+        },
+        {
+          "indicator": "interest_to_receipts",
+          "label": "Federal interest / receipts",
+          "value": 21.79480366541523,
+          "unit": "pct",
+          "score": -2,
+          "prior_score": -2,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-07-01"
+        },
+        {
+          "indicator": "debt_gdp_chg4q",
+          "label": "Debt/GDP 4q change",
+          "value": 2.9661700000000053,
+          "unit": "pp",
+          "score": -1,
+          "prior_score": -1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-04-01"
+        }
+      ],
+      "score_label": "Deteriorating"
+    },
+    "inflation_energy": {
+      "key": "inflation_energy",
+      "label": "Inflation and energy stability",
+      "score": 0,
+      "raw": 0.0,
+      "prior_raw": -0.5,
+      "previous_report_score": null,
+      "direction": "improving",
+      "freshness": "fresh",
+      "confidence": "medium",
+      "methods": {
+        "heuristic": 4,
+        "percentile": 0,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": null,
+      "components": [
+        {
+          "indicator": "core_pce_yoy",
+          "label": "Core PCE y/y",
+          "value": 3.26111744583808,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": 0,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-10-01"
+        },
+        {
+          "indicator": "core_cpi_3m_ann",
+          "label": "Core CPI 3m annualized",
+          "value": 3.7464069586534032,
+          "unit": "pct",
+          "score": -1,
+          "prior_score": -1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-10-01"
+        },
+        {
+          "indicator": "fwd_5y5y",
+          "label": "5y5y forward inflation",
+          "value": 2.14,
+          "unit": "pct",
+          "score": 1,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-27"
+        },
+        {
+          "indicator": "brent_chg60d",
+          "label": "Brent 60d change",
+          "value": -4.3949177254738565,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": -2,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-11-24"
+        }
+      ],
+      "score_label": "Neutral / mixed"
+    },
+    "realized_productivity": {
+      "key": "realized_productivity",
+      "label": "Realized productivity",
+      "score": 1,
+      "raw": 0.6666666666666666,
+      "prior_raw": 0.6666666666666666,
+      "previous_report_score": null,
+      "direction": "stable",
+      "freshness": "fresh",
+      "confidence": "medium",
+      "methods": {
+        "heuristic": 3,
+        "percentile": 0,
+        "calibrated": 0
+      },
+      "warnings": [],
+      "note": "Quarterly BLS data, published with a lag and revised. Aggregate data cannot isolate AI's contribution.",
+      "components": [
+        {
+          "indicator": "productivity_yoy",
+          "label": "Labor productivity y/y",
+          "value": 2.057523605437628,
+          "unit": "pct",
+          "score": 1,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-07-01"
+        },
+        {
+          "indicator": "ulc_yoy",
+          "label": "Unit labor costs y/y",
+          "value": 2.386126063838545,
+          "unit": "pct",
+          "score": 0,
+          "prior_score": 0,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-07-01"
+        },
+        {
+          "indicator": "real_gdp_yoy",
+          "label": "Real GDP y/y",
+          "value": 2.2901993889926198,
+          "unit": "pct",
+          "score": 1,
+          "prior_score": 1,
+          "method": "heuristic",
+          "critical": false,
+          "stale": false,
+          "obs_date": "2026-07-01"
+        }
+      ],
+      "score_label": "Improving"
+    }
+  },
+  "alerts": [
+    {
+      "id": "ai_baskets_selloff",
+      "title": "Semiconductor and software baskets both fell sharply",
+      "severity": "warning",
+      "triggered_by": {
+        "semis_ret_1m": -20.967609285749,
+        "software_ret_1m": -18.56766756846161
+      },
+      "why": "A joint decline points to AI-wide de-rating rather than rotation between layers.",
+      "confirmations": [
+        {
+          "id": "spy_ret_1m",
+          "label": "SPY 1m",
+          "value": -5.695898068578032
+        },
+        {
+          "id": "hy_oas_chg20d",
+          "label": "HY OAS 20d change",
+          "value": 51.0
+        },
+        {
+          "id": "breadth_50d",
+          "label": "Tracked universe above 50d MA",
+          "value": 0.0
+        }
+      ],
+      "next": "Check whether the selloff is valuation compression or earnings revisions; watch credit.",
+      "suppressed": false,
+      "suppress_reason": null
+    }
+  ],
+  "unevaluable_alerts": [],
+  "rotation": {
+    "state": "broad risk-off",
+    "text": "Market-wide decline with widening credit spreads and weak breadth."
+  },
+  "credit": {
+    "state": "emerging",
+    "text": "HY OAS 377 bp (caution band, heuristic), +51 bp over 20 trading days."
+  },
+  "rates_text": "10Y moved -14 bp over 20 trading days; of which the real-yield component moved +9 bp; the Kim-Wright term premium moved +5 bp over 60 days. A rise led by term premium rather than the expected policy path is the more relevant signal for sovereign financing; term-premium models disagree, so treat this as indicative.",
+  "ydg": {
+    "regime": "mixed",
+    "text": "No clear yield-dollar-gold pattern over 20 trading days.",
+    "caveat": "Diagnostic only: the same pattern can come from hedging flows, relative policy expectations or commodity demand. Confirm with auctions, TIC flows and term premium."
+  },
+  "scenarios": {
+    "A_ai_monetization": {
+      "key": "A_ai_monetization",
+      "title": "Successful AI monetization",
+      "supporting": [
+        "Labor productivity growth above 2% y/y",
+        "Credit markets stable",
+        "Real GDP growth above 2% y/y",
+        "Strong business investment in software/IP"
+      ],
+      "contradicting": [],
+      "unevaluable": [],
+      "total_rules": 8,
+      "balance": 4,
+      "prior_balance": null,
+      "gained": [],
+      "lost": [],
+      "leading_indicators": [
+        "AI revenue disclosures",
+        "RPO growth",
+        "software margins",
+        "productivity revisions"
+      ],
+      "catalysts": [
+        "Hyperscaler earnings",
+        "BLS productivity release",
+        "enterprise AI surveys"
+      ],
+      "invalidation": "Software revenue growth decelerates while capex keeps rising and productivity stays below trend for 4+ quarters.",
+      "data_quality": "good (8/8 rules evaluable)"
+    },
+    "B_infra_bust": {
+      "key": "B_infra_bust",
+      "title": "AI infrastructure investment bust",
+      "supporting": [
+        "Physical infrastructure underperforming"
+      ],
+      "contradicting": [],
+      "unevaluable": [],
+      "total_rules": 5,
+      "balance": 1,
+      "prior_balance": null,
+      "gained": [],
+      "lost": [],
+      "leading_indicators": [
+        "Capex guidance",
+        "GPU pricing / rental rates",
+        "data-center lease cancellations"
+      ],
+      "catalysts": [
+        "NVDA and hyperscaler guidance",
+        "TSMC monthly sales"
+      ],
+      "invalidation": "Capex guidance continues to rise and is funded from operating cash flow.",
+      "data_quality": "good (5/5 rules evaluable)"
+    },
+    "C_credit_deleveraging": {
+      "key": "C_credit_deleveraging",
+      "title": "Credit crisis and deleveraging",
+      "supporting": [],
+      "contradicting": [
+        "Financial conditions loose"
+      ],
+      "unevaluable": [],
+      "total_rules": 9,
+      "balance": -1,
+      "prior_balance": null,
+      "gained": [],
+      "lost": [],
+      "leading_indicators": [
+        "HY/BBB spreads",
+        "issuance windows",
+        "default rates",
+        "SLOOS"
+      ],
+      "catalysts": [
+        "Large refinancing calendars",
+        "rating downgrades",
+        "bank earnings"
+      ],
+      "invalidation": "Spreads stay benign through a growth slowdown and refinancing proceeds at stable cost.",
+      "data_quality": "good (9/9 rules evaluable)"
+    },
+    "D_monetary_debasement": {
+      "key": "D_monetary_debasement",
+      "title": "Monetary debasement",
+      "supporting": [],
+      "contradicting": [
+        "High real yields (positive real return on Treasuries)",
+        "Long-run inflation expectations anchored"
+      ],
+      "unevaluable": [],
+      "total_rules": 8,
+      "balance": -2,
+      "prior_balance": null,
+      "gained": [],
+      "lost": [],
+      "leading_indicators": [
+        "Real yields",
+        "5y5y",
+        "gold vs real-yield divergence",
+        "Fed balance sheet",
+        "foreign Treasury holdings"
+      ],
+      "catalysts": [
+        "FOMC",
+        "QT changes",
+        "Treasury refunding",
+        "TIC data"
+      ],
+      "invalidation": "Real yields stay positive and inflation expectations stay anchored while deficits persist.",
+      "data_quality": "good (8/8 rules evaluable)"
+    },
+    "E_fiscal_stabilization": {
+      "key": "E_fiscal_stabilization",
+      "title": "Fiscal stabilization",
+      "supporting": [],
+      "contradicting": [
+        "Debt/GDP rising",
+        "Interest burden above 18% of receipts"
+      ],
+      "unevaluable": [],
+      "total_rules": 6,
+      "balance": -2,
+      "prior_balance": null,
+      "gained": [],
+      "lost": [],
+      "leading_indicators": [
+        "CBO baseline",
+        "monthly Treasury statement",
+        "refunding size",
+        "term premium"
+      ],
+      "catalysts": [
+        "Budget legislation",
+        "CBO updates",
+        "quarterly refunding announcement"
+      ],
+      "invalidation": "Deficits widen at full employment and term premium keeps rising.",
+      "data_quality": "good (6/6 rules evaluable)"
+    }
+  },
+  "dominant_scenario": "Successful AI monetization",
+  "contrarian": [
+    "None of its configured contradicting conditions are currently met.",
+    "Competing reading - AI infrastructure investment bust (net +1): Physical infrastructure underperforming"
+  ],
+  "watchlist": [
+    {
+      "date": "2026-12-04",
+      "release": "Employment Situation",
+      "link": "http://www.bls.gov/ces/"
+    },
+    {
+      "date": "2026-12-08",
+      "release": "Productivity and Costs",
+      "link": "http://www.bls.gov/lpc/"
+    },
+    {
+      "date": "2026-12-10",
+      "release": "Consumer Price Index",
+      "link": "http://www.bls.gov/cpi/"
+    },
+    {
+      "date": "2026-12-10",
+      "release": "Monthly Treasury Statement",
+      "link": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/summary-of-receipts-outlays-and-the-deficit-surplus-of-the-u-s-government"
+    }
+  ],
+  "indicators": {
+    "hy_oas": {
+      "id": "hy_oas",
+      "label": "HY OAS",
+      "unit": "bps",
+      "value": 377.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLH0A0HYM2"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "377 bp"
+    },
+    "hy_oas_chg5d": {
+      "id": "hy_oas_chg5d",
+      "label": "HY OAS 5d change",
+      "unit": "bps",
+      "value": 25.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLH0A0HYM2"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+25 bp"
+    },
+    "hy_oas_chg20d": {
+      "id": "hy_oas_chg20d",
+      "label": "HY OAS 20d change",
+      "unit": "bps",
+      "value": 51.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLH0A0HYM2"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+51 bp"
+    },
+    "hy_oas_pct3y": {
+      "id": "hy_oas_pct3y",
+      "label": "HY OAS 3y percentile",
+      "unit": "pctile",
+      "value": 97.8836,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLH0A0HYM2"
+      ],
+      "transform": "pctrank",
+      "error": null,
+      "display": "98th pctile"
+    },
+    "ig_oas": {
+      "id": "ig_oas",
+      "label": "IG OAS",
+      "unit": "bps",
+      "value": 99.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLC0A0CM"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "99 bp"
+    },
+    "ig_oas_chg20d": {
+      "id": "ig_oas_chg20d",
+      "label": "IG OAS 20d change",
+      "unit": "bps",
+      "value": 10.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLC0A0CM"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+10 bp"
+    },
+    "bbb_oas": {
+      "id": "bbb_oas",
+      "label": "BBB OAS",
+      "unit": "bps",
+      "value": 124.0,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLC0A4CBBB"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "124 bp"
+    },
+    "bbb_oas_pct3y": {
+      "id": "bbb_oas_pct3y",
+      "label": "BBB OAS 3y percentile",
+      "unit": "pctile",
+      "value": 93.5185,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:BAMLC0A4CBBB"
+      ],
+      "transform": "pctrank",
+      "error": null,
+      "display": "94th pctile"
+    },
+    "nfci": {
+      "id": "nfci",
+      "label": "Chicago Fed NFCI",
+      "unit": "index",
+      "value": -0.444,
+      "obs_date": "2026-11-20",
+      "age_days": 7,
+      "stale": false,
+      "inputs": [
+        "fred:NFCI"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "-0.44"
+    },
+    "vix": {
+      "id": "vix",
+      "label": "VIX",
+      "unit": "index",
+      "value": 26.8,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:VIXCLS"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "26.80"
+    },
+    "sloos_ci": {
+      "id": "sloos_ci",
+      "label": "SLOOS net % tightening (C&I)",
+      "unit": "pct",
+      "value": 1.7,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:DRTSCILM"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "1.70%"
+    },
+    "ust_3m": {
+      "id": "ust_3m",
+      "label": "3M yield",
+      "unit": "pct",
+      "value": 4.34,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS3MO"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "4.34%"
+    },
+    "ust_2y": {
+      "id": "ust_2y",
+      "label": "2Y yield",
+      "unit": "pct",
+      "value": 4.61,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS2"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "4.61%"
+    },
+    "ust_10y": {
+      "id": "ust_10y",
+      "label": "10Y yield",
+      "unit": "pct",
+      "value": 4.85,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS10"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "4.85%"
+    },
+    "ust_30y": {
+      "id": "ust_30y",
+      "label": "30Y yield",
+      "unit": "pct",
+      "value": 5.24,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS30"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "5.24%"
+    },
+    "ust_2y_chg5d": {
+      "id": "ust_2y_chg5d",
+      "label": "2Y 5d change",
+      "unit": "pct",
+      "value": -0.19,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS2"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "-19 bp"
+    },
+    "ust_10y_chg5d": {
+      "id": "ust_10y_chg5d",
+      "label": "10Y 5d change",
+      "unit": "pct",
+      "value": -0.22,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS10"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "-22 bp"
+    },
+    "ust_10y_chg20d": {
+      "id": "ust_10y_chg20d",
+      "label": "10Y 20d change",
+      "unit": "pct",
+      "value": -0.14,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS10"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "-14 bp"
+    },
+    "ust_30y_chg20d": {
+      "id": "ust_30y_chg20d",
+      "label": "30Y 20d change",
+      "unit": "pct",
+      "value": -0.06,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DGS30"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "-6 bp"
+    },
+    "real_10y": {
+      "id": "real_10y",
+      "label": "10Y real yield",
+      "unit": "pct",
+      "value": 2.73,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DFII10"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "2.73%"
+    },
+    "real_10y_chg20d": {
+      "id": "real_10y_chg20d",
+      "label": "10Y real yield 20d change",
+      "unit": "pct",
+      "value": 0.09,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:DFII10"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+9 bp"
+    },
+    "curve_10y2y": {
+      "id": "curve_10y2y",
+      "label": "10Y-2Y slope",
+      "unit": "pct",
+      "value": 0.25,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:T10Y2Y"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "0.25%"
+    },
+    "curve_10y3m": {
+      "id": "curve_10y3m",
+      "label": "10Y-3M slope",
+      "unit": "pct",
+      "value": 0.59,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:T10Y3M"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "0.59%"
+    },
+    "curve_10y2y_chg20d": {
+      "id": "curve_10y2y_chg20d",
+      "label": "10Y-2Y 20d change",
+      "unit": "pct",
+      "value": -0.13,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:T10Y2Y"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "-13 bp"
+    },
+    "term_prem_10y": {
+      "id": "term_prem_10y",
+      "label": "10Y term premium (KW)",
+      "unit": "pct",
+      "value": 0.8888,
+      "obs_date": "2026-11-20",
+      "age_days": 7,
+      "stale": false,
+      "inputs": [
+        "fred:THREEFYTP10"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "0.89%"
+    },
+    "term_prem_chg60d": {
+      "id": "term_prem_chg60d",
+      "label": "Term premium 60d change",
+      "unit": "pct",
+      "value": 0.0541,
+      "obs_date": "2026-11-20",
+      "age_days": 7,
+      "stale": false,
+      "inputs": [
+        "fred:THREEFYTP10"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+5 bp"
+    },
+    "fed_funds": {
+      "id": "fed_funds",
+      "label": "Effective fed funds",
+      "unit": "pct",
+      "value": 3.88,
+      "obs_date": "2026-11-26",
+      "age_days": 1,
+      "stale": false,
+      "inputs": [
+        "fred:DFF"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "3.88%"
+    },
+    "fed_assets_chg13w": {
+      "id": "fed_assets_chg13w",
+      "label": "Fed balance sheet 13w change",
+      "unit": "pct",
+      "value": 0.0168,
+      "obs_date": "2026-11-25",
+      "age_days": 2,
+      "stale": false,
+      "inputs": [
+        "fred:WALCL"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+0.0%"
+    },
+    "dollar_broad_chg20d": {
+      "id": "dollar_broad_chg20d",
+      "label": "Broad dollar 20d change",
+      "unit": "pct",
+      "value": 1.8497,
+      "obs_date": "2026-11-20",
+      "age_days": 7,
+      "stale": false,
+      "inputs": [
+        "fred:DTWEXBGS"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+1.8%"
+    },
+    "dollar_etf_chg20d": {
+      "id": "dollar_etf_chg20d",
+      "label": "UUP 20d change",
+      "unit": "pct",
+      "value": 2.3416,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:UUP"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+2.3%"
+    },
+    "gold_chg20d": {
+      "id": "gold_chg20d",
+      "label": "Gold (GLD) 20d change",
+      "unit": "pct",
+      "value": -9.271,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:GLD"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-9.3%"
+    },
+    "gold_chg5d": {
+      "id": "gold_chg5d",
+      "label": "Gold (GLD) 5d change",
+      "unit": "pct",
+      "value": -0.2327,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:GLD"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-0.2%"
+    },
+    "dollar_etf_chg5d": {
+      "id": "dollar_etf_chg5d",
+      "label": "UUP 5d change",
+      "unit": "pct",
+      "value": 0.3037,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:UUP"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+0.3%"
+    },
+    "ydg_regime": {
+      "id": "ydg_regime",
+      "label": "Yield-dollar-gold regime",
+      "unit": "code",
+      "value": "mixed",
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:DGS10",
+        "px:UUP",
+        "px:GLD",
+        "fred:BAMLH0A0HYM2"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "mixed"
+    },
+    "debt_gdp": {
+      "id": "debt_gdp",
+      "label": "Federal debt % GDP",
+      "unit": "pct",
+      "value": 121.1877,
+      "obs_date": "2026-04-01",
+      "age_days": 240,
+      "stale": false,
+      "inputs": [
+        "fred:GFDEGDQ188S"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "121.19%"
+    },
+    "debt_gdp_chg4q": {
+      "id": "debt_gdp_chg4q",
+      "label": "Debt/GDP 4q change",
+      "unit": "pp",
+      "value": 2.9662,
+      "obs_date": "2026-04-01",
+      "age_days": 240,
+      "stale": false,
+      "inputs": [
+        "fred:GFDEGDQ188S"
+      ],
+      "transform": "diff",
+      "error": null,
+      "display": "+3.0 pp"
+    },
+    "interest_to_receipts": {
+      "id": "interest_to_receipts",
+      "label": "Federal interest / receipts",
+      "unit": "pct",
+      "value": 21.7948,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:A091RC1Q027SBEA",
+        "fred:FGRECPT"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "21.79%"
+    },
+    "deficit_12m": {
+      "id": "deficit_12m",
+      "label": "Federal surplus (+) / deficit (-), trailing 12m",
+      "unit": "usd_bn",
+      "value": -2112.2417,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:MTSDS133FMS"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "-$2,112bn"
+    },
+    "cpi_yoy": {
+      "id": "cpi_yoy",
+      "label": "CPI y/y",
+      "unit": "pct",
+      "value": 4.0806,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:CPIAUCSL"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+4.1%"
+    },
+    "core_cpi_yoy": {
+      "id": "core_cpi_yoy",
+      "label": "Core CPI y/y",
+      "unit": "pct",
+      "value": 2.8697,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:CPILFESL"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+2.9%"
+    },
+    "core_cpi_3m_ann": {
+      "id": "core_cpi_3m_ann",
+      "label": "Core CPI 3m annualized",
+      "unit": "pct",
+      "value": 3.7464,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:CPILFESL"
+      ],
+      "transform": "ann_change",
+      "error": null,
+      "display": "+3.7%"
+    },
+    "pce_yoy": {
+      "id": "pce_yoy",
+      "label": "PCE y/y",
+      "unit": "pct",
+      "value": 3.8446,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:PCEPI"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+3.8%"
+    },
+    "core_pce_yoy": {
+      "id": "core_pce_yoy",
+      "label": "Core PCE y/y",
+      "unit": "pct",
+      "value": 3.2611,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:PCEPILFE"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+3.3%"
+    },
+    "wages_yoy": {
+      "id": "wages_yoy",
+      "label": "Avg hourly earnings y/y",
+      "unit": "pct",
+      "value": 3.1208,
+      "obs_date": "2026-10-01",
+      "age_days": 57,
+      "stale": false,
+      "inputs": [
+        "fred:CES0500000003"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+3.1%"
+    },
+    "breakeven_10y": {
+      "id": "breakeven_10y",
+      "label": "10Y breakeven",
+      "unit": "pct",
+      "value": 2.15,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:T10YIE"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "2.15%"
+    },
+    "fwd_5y5y": {
+      "id": "fwd_5y5y",
+      "label": "5y5y forward inflation",
+      "unit": "pct",
+      "value": 2.14,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "fred:T5YIFR"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "2.14%"
+    },
+    "brent": {
+      "id": "brent",
+      "label": "Brent",
+      "unit": "usd",
+      "value": 91.8,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DCOILBRENTEU"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$91.80"
+    },
+    "brent_chg60d": {
+      "id": "brent_chg60d",
+      "label": "Brent 60d change",
+      "unit": "pct",
+      "value": -4.3949,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DCOILBRENTEU"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-4.4%"
+    },
+    "brent_chg5d": {
+      "id": "brent_chg5d",
+      "label": "Brent 5d change",
+      "unit": "pct",
+      "value": -1.2266,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DCOILBRENTEU"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-1.2%"
+    },
+    "wti": {
+      "id": "wti",
+      "label": "WTI",
+      "unit": "usd",
+      "value": 82.24,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DCOILWTICO"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "$82.24"
+    },
+    "natgas_chg20d": {
+      "id": "natgas_chg20d",
+      "label": "Henry Hub 20d change",
+      "unit": "pct",
+      "value": 19.5652,
+      "obs_date": "2026-11-24",
+      "age_days": 3,
+      "stale": false,
+      "inputs": [
+        "fred:DHHNGSP"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+19.6%"
+    },
+    "productivity_yoy": {
+      "id": "productivity_yoy",
+      "label": "Labor productivity y/y",
+      "unit": "pct",
+      "value": 2.0575,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:OPHNFB"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+2.1%"
+    },
+    "productivity_qoq_ann": {
+      "id": "productivity_qoq_ann",
+      "label": "Labor productivity q/q ann.",
+      "unit": "pct",
+      "value": 3.5546,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:OPHNFB"
+      ],
+      "transform": "ann_change",
+      "error": null,
+      "display": "+3.6%"
+    },
+    "ulc_yoy": {
+      "id": "ulc_yoy",
+      "label": "Unit labor costs y/y",
+      "unit": "pct",
+      "value": 2.3861,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:ULCNFB"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+2.4%"
+    },
+    "real_gdp_yoy": {
+      "id": "real_gdp_yoy",
+      "label": "Real GDP y/y",
+      "unit": "pct",
+      "value": 2.2902,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:GDPC1"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+2.3%"
+    },
+    "ip_invest_yoy": {
+      "id": "ip_invest_yoy",
+      "label": "IP-products investment y/y (nominal)",
+      "unit": "pct",
+      "value": 10.4062,
+      "obs_date": "2026-07-01",
+      "age_days": 149,
+      "stale": false,
+      "inputs": [
+        "fred:Y001RC1Q027SBEA"
+      ],
+      "transform": "yoy",
+      "error": null,
+      "display": "+10.4%"
+    },
+    "spy_ret_1w": {
+      "id": "spy_ret_1w",
+      "label": "SPY 1w",
+      "unit": "pct",
+      "value": 1.7391,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:SPY"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "+1.7%"
+    },
+    "spy_ret_1m": {
+      "id": "spy_ret_1m",
+      "label": "SPY 1m",
+      "unit": "pct",
+      "value": -5.6959,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:SPY"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-5.7%"
+    },
+    "spy_drawdown": {
+      "id": "spy_drawdown",
+      "label": "SPY drawdown from 52w high",
+      "unit": "pct",
+      "value": -6.5166,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:SPY"
+      ],
+      "transform": "drawdown",
+      "error": null,
+      "display": "-6.52%"
+    },
+    "spy_vol_1m": {
+      "id": "spy_vol_1m",
+      "label": "SPY 1m realized vol",
+      "unit": "pct",
+      "value": 31.618,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:SPY"
+      ],
+      "transform": "vol",
+      "error": null,
+      "display": "31.62%"
+    },
+    "ew_vs_cw_3m": {
+      "id": "ew_vs_cw_3m",
+      "label": "RSP minus SPY, 3m",
+      "unit": "pct",
+      "value": 4.4232,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:RSP",
+        "px:SPY"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "+4.4%"
+    },
+    "sw_vs_semis_1m": {
+      "id": "sw_vs_semis_1m",
+      "label": "Software minus semis, 1m",
+      "unit": "pct",
+      "value": 2.3999,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:enterprise_software",
+        "basket:semiconductors"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "+2.4%"
+    },
+    "sw_vs_semis_3m": {
+      "id": "sw_vs_semis_3m",
+      "label": "Software minus semis, 3m",
+      "unit": "pct",
+      "value": -1.8731,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:enterprise_software",
+        "basket:semiconductors"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "-1.9%"
+    },
+    "semis_ret_1m": {
+      "id": "semis_ret_1m",
+      "label": "Semis basket 1m",
+      "unit": "pct",
+      "value": -20.9676,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:semiconductors"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-21.0%"
+    },
+    "software_ret_1m": {
+      "id": "software_ret_1m",
+      "label": "Software basket 1m",
+      "unit": "pct",
+      "value": -18.5677,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:enterprise_software"
+      ],
+      "transform": "pct_change",
+      "error": null,
+      "display": "-18.6%"
+    },
+    "hyper_vs_spy_3m": {
+      "id": "hyper_vs_spy_3m",
+      "label": "Hyperscalers vs SPY, 3m",
+      "unit": "pct",
+      "value": -4.5053,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:hyperscalers"
+      ],
+      "transform": "rel_return",
+      "error": null,
+      "display": "-4.5%"
+    },
+    "infra_vs_spy_3m": {
+      "id": "infra_vs_spy_3m",
+      "label": "Physical infra vs SPY, 3m",
+      "unit": "pct",
+      "value": -17.3493,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "basket:physical_infra"
+      ],
+      "transform": "rel_return",
+      "error": null,
+      "display": "-17.3%"
+    },
+    "breadth_50d": {
+      "id": "breadth_50d",
+      "label": "Tracked universe above 50d MA",
+      "unit": "pct",
+      "value": 0.0,
+      "obs_date": "2026-11-27",
+      "age_days": 0,
+      "stale": false,
+      "inputs": [
+        "px:<universe>"
+      ],
+      "transform": "level",
+      "error": null,
+      "display": "0.00%"
+    }
+  },
+  "sources": [
+    {
+      "id": "A091RC1Q027SBEA",
+      "name": "Federal interest payments (SAAR)",
+      "url": "https://fred.stlouisfed.org/series/A091RC1Q027SBEA",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-10-29 08:01:42-05"
+    },
+    {
+      "id": "BAMLC0A0CM",
+      "name": "US Investment Grade OAS",
+      "url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+      "last_obs": "2026-11-26",
+      "last_updated": "2026-11-27 11:46:32-06"
+    },
+    {
+      "id": "BAMLC0A4CBBB",
+      "name": "US BBB OAS",
+      "url": "https://fred.stlouisfed.org/series/BAMLC0A4CBBB",
+      "last_obs": "2026-11-26",
+      "last_updated": "2026-11-27 11:46:34-06"
+    },
+    {
+      "id": "BAMLH0A0HYM2",
+      "name": "US High Yield OAS",
+      "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "last_obs": "2026-11-26",
+      "last_updated": "2026-11-27 11:46:50-06"
+    },
+    {
+      "id": "CES0500000003",
+      "name": "Avg hourly earnings (private)",
+      "url": "https://fred.stlouisfed.org/series/CES0500000003",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-06 09:42:53-06"
+    },
+    {
+      "id": "CPIAUCSL",
+      "name": "CPI all items",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-10 08:12:46-06"
+    },
+    {
+      "id": "CPILFESL",
+      "name": "Core CPI",
+      "url": "https://fred.stlouisfed.org/series/CPILFESL",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-10 08:13:38-06"
+    },
+    {
+      "id": "DCOILBRENTEU",
+      "name": "Brent crude",
+      "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+      "last_obs": "2026-11-24",
+      "last_updated": "2026-11-25 12:17:32-06"
+    },
+    {
+      "id": "DCOILWTICO",
+      "name": "WTI crude",
+      "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+      "last_obs": "2026-11-24",
+      "last_updated": "2026-11-25 12:17:35-06"
+    },
+    {
+      "id": "DFF",
+      "name": "Effective fed funds (daily)",
+      "url": "https://fred.stlouisfed.org/series/DFF",
+      "last_obs": "2026-11-26",
+      "last_updated": "2026-11-27 15:16:33-06"
+    },
+    {
+      "id": "DFII10",
+      "name": "10Y TIPS real yield",
+      "url": "https://fred.stlouisfed.org/series/DFII10",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:16:34-06"
+    },
+    {
+      "id": "DGS10",
+      "name": "10Y Treasury yield",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:16:44-06"
+    },
+    {
+      "id": "DGS2",
+      "name": "2Y Treasury yield",
+      "url": "https://fred.stlouisfed.org/series/DGS2",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:16:35-06"
+    },
+    {
+      "id": "DGS30",
+      "name": "30Y Treasury yield",
+      "url": "https://fred.stlouisfed.org/series/DGS30",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:16:48-06"
+    },
+    {
+      "id": "DGS3MO",
+      "name": "3M Treasury yield",
+      "url": "https://fred.stlouisfed.org/series/DGS3MO",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:16:34-06"
+    },
+    {
+      "id": "DHHNGSP",
+      "name": "Henry Hub natural gas",
+      "url": "https://fred.stlouisfed.org/series/DHHNGSP",
+      "last_obs": "2026-11-24",
+      "last_updated": "2026-11-25 12:32:27-06"
+    },
+    {
+      "id": "DRTSCILM",
+      "name": "SLOOS net % tightening C&I loans (large/mid firms)",
+      "url": "https://fred.stlouisfed.org/series/DRTSCILM",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-02 13:02:14-06"
+    },
+    {
+      "id": "DTWEXBGS",
+      "name": "Nominal broad dollar index",
+      "url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "last_obs": "2026-11-20",
+      "last_updated": "2026-11-23 15:16:37-06"
+    },
+    {
+      "id": "FGRECPT",
+      "name": "Federal current receipts (SAAR)",
+      "url": "https://fred.stlouisfed.org/series/FGRECPT",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-11-25 07:57:38-06"
+    },
+    {
+      "id": "GDPC1",
+      "name": "Real GDP",
+      "url": "https://fred.stlouisfed.org/series/GDPC1",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-11-25 07:57:22-06"
+    },
+    {
+      "id": "GFDEGDQ188S",
+      "name": "Federal debt % of GDP",
+      "url": "https://fred.stlouisfed.org/series/GFDEGDQ188S",
+      "last_obs": "2026-04-01",
+      "last_updated": "2026-10-28 19:22:23-05"
+    },
+    {
+      "id": "MTSDS133FMS",
+      "name": "Monthly federal surplus/deficit",
+      "url": "https://fred.stlouisfed.org/series/MTSDS133FMS",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-12 14:04:29-06"
+    },
+    {
+      "id": "NFCI",
+      "name": "Chicago Fed National Financial Conditions Index",
+      "url": "https://fred.stlouisfed.org/series/NFCI",
+      "last_obs": "2026-11-20",
+      "last_updated": "2026-11-25 07:38:37-06"
+    },
+    {
+      "id": "OPHNFB",
+      "name": "Nonfarm business output per hour",
+      "url": "https://fred.stlouisfed.org/series/OPHNFB",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-11-05 07:38:56-06"
+    },
+    {
+      "id": "PCEPI",
+      "name": "PCE price index",
+      "url": "https://fred.stlouisfed.org/series/PCEPI",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-25 07:42:50-06"
+    },
+    {
+      "id": "PCEPILFE",
+      "name": "Core PCE price index",
+      "url": "https://fred.stlouisfed.org/series/PCEPILFE",
+      "last_obs": "2026-10-01",
+      "last_updated": "2026-11-25 07:42:53-06"
+    },
+    {
+      "id": "T10Y2Y",
+      "name": "10Y-2Y spread",
+      "url": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "last_obs": "2026-11-27",
+      "last_updated": "2026-11-27 16:04:36-06"
+    },
+    {
+      "id": "T10Y3M",
+      "name": "10Y-3M spread",
+      "url": "https://fred.stlouisfed.org/series/T10Y3M",
+      "last_obs": "2026-11-27",
+      "last_updated": "2026-11-27 16:04:33-06"
+    },
+    {
+      "id": "T10YIE",
+      "name": "10Y breakeven inflation",
+      "url": "https://fred.stlouisfed.org/series/T10YIE",
+      "last_obs": "2026-11-27",
+      "last_updated": "2026-11-27 16:04:37-06"
+    },
+    {
+      "id": "T5YIFR",
+      "name": "5Y5Y forward inflation expectation",
+      "url": "https://fred.stlouisfed.org/series/T5YIFR",
+      "last_obs": "2026-11-27",
+      "last_updated": "2026-11-27 16:04:35-06"
+    },
+    {
+      "id": "THREEFYTP10",
+      "name": "10Y term premium (Kim-Wright)",
+      "url": "https://fred.stlouisfed.org/series/THREEFYTP10",
+      "last_obs": "2026-11-20",
+      "last_updated": "2026-11-24 14:03:42-06"
+    },
+    {
+      "id": "ULCNFB",
+      "name": "Nonfarm business unit labor costs",
+      "url": "https://fred.stlouisfed.org/series/ULCNFB",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-11-05 07:39:24-06"
+    },
+    {
+      "id": "VIXCLS",
+      "name": "CBOE VIX",
+      "url": "https://fred.stlouisfed.org/series/VIXCLS",
+      "last_obs": "2026-11-26",
+      "last_updated": "2026-11-27 08:38:37-06"
+    },
+    {
+      "id": "WALCL",
+      "name": "Fed total assets",
+      "url": "https://fred.stlouisfed.org/series/WALCL",
+      "last_obs": "2026-11-25",
+      "last_updated": "2026-11-27 15:31:45-06"
+    },
+    {
+      "id": "Y001RC1Q027SBEA",
+      "name": "Private investment in IP products (nominal)",
+      "url": "https://fred.stlouisfed.org/series/Y001RC1Q027SBEA",
+      "last_obs": "2026-07-01",
+      "last_updated": "2026-11-25 07:58:06-06"
+    }
+  ],
+  "data_quality": {
+    "unavailable": [],
+    "stale": [],
+    "ingest_errors": []
+  }
+}
